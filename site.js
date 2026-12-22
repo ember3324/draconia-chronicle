@@ -143,7 +143,7 @@ const bar = $('.reading #progress'), steps = all('.step');
 const trail = $('.trail-lit'), marker = $('.party'), stops = all('.stop');
 const points = stops.map(s => [s.cx.baseVal.value,s.cy.baseVal.value]);
 let k = -1, active = -1, pending = false;
-const indices = steps.map(s => s.dataset.x && s.dataset.y ? ++k : k);
+const indices = steps.map(s => (k = s.dataset.stop !== undefined && s.dataset.stop !== '' ? +s.dataset.stop : s.dataset.x && s.dataset.y ? k + 1 : k));
 const lengths = [0];
 points.forEach(([x,y],i) => {
   if (i) lengths.push(lengths[i-1]+Math.hypot(x-points[i-1][0],y-points[i-1][1]));

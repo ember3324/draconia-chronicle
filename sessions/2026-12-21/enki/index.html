@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Waking · The Chronicle of Draconia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap">
+<style>
+/* One scene = one 16 s timeline. Every timed layer uses the same duration, so a % in a keyframe is a moment:
+   1 s = 6.25%. The beat (the bubble shatters) is 5.2 s = 32.5%. */
+:root { --T: 16s; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+body { display: grid; place-items: center; font-family: Cinzel, Georgia, serif; }
+
+.stage { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; overflow: hidden; background: #000; contain: strict; }
+.stage > *, .cam > * { position: absolute; }
+.cam { inset: 0; transform-origin: 50% 36%; }
+.cam img.bg { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.glow { left: 50%; top: 33%; width: 30%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, #fffbe8 0%, #ffd76a 22%, rgba(255,170,40,.55) 45%, rgba(255,140,0,0) 70%);
+  mix-blend-mode: screen; opacity: 0; }
+.bubble { left: 50%; top: 33%; width: 23%; translate: -50% -50%; mix-blend-mode: screen; opacity: 0; }
+.shatter { left: 50%; top: 33%; width: 48%; translate: -50% -50%; mix-blend-mode: screen; opacity: 0; }
+.dim { inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,.25), rgba(0,0,0,.85)); opacity: 0; }
+.wings { left: 50%; top: 40%; width: 96%; translate: -50% -50%; mix-blend-mode: screen; opacity: 0; }
+.enki { left: 50%; top: 43%; width: 60%; translate: -50% -50%; opacity: 0; }
+.void { inset: -4%; width: 108%; height: 108%; object-fit: cover; opacity: 0; }
+.visions { left: 50%; top: 46%; width: 42%; translate: -50% -50%; mix-blend-mode: screen; opacity: 0; }
+.flash { inset: 0; background: #fff8e0; opacity: 0; }
+.fade { inset: 0; background: #000; opacity: 1; }
+.sparks { inset: 0; opacity: 0; }
+.sparks i { position: absolute; bottom: -4%; width: .45%; aspect-ratio: 1; border-radius: 50%;
+  background: #ffe9a8; box-shadow: 0 0 6px 2px rgba(255,190,80,.8); opacity: 0; }
+.bars::before, .bars::after { content: ""; position: absolute; left: 0; right: 0; height: 7%; background: #000; }
+.bars { inset: 0; pointer-events: none; }
+.bars::before { top: 0; } .bars::after { bottom: 0; }
+
+.cap { left: 8%; right: 8%; bottom: 12%; text-align: center; color: #fff4d6; font-weight: 500;
+  font-size: clamp(14px, 2.6vw, 34px); letter-spacing: .04em; line-height: 1.35; opacity: 0;
+  text-shadow: 0 0 2px #000, 0 2px 6px #000, 0 0 22px rgba(0,0,0,.9); }
+.cap em { font-style: normal; color: #ffd36a; }
+
+/* timed layers (only transform and opacity animate) */
+.play .cam     { animation: cam var(--T) linear both; will-change: transform; }
+.play .glow    { animation: glow var(--T) linear both; will-change: transform, opacity; }
+.play .bubble  { animation: bubble var(--T) linear both; will-change: transform, opacity; }
+.play .shatter { animation: shatter var(--T) linear both; will-change: transform, opacity; }
+.play .flash   { animation: flash var(--T) linear both; will-change: opacity; }
+.play .dim     { animation: dim var(--T) linear both; }
+.play .wings   { animation: wings var(--T) linear both; will-change: transform, opacity; }
+.play .enki    { animation: enki var(--T) linear both; will-change: transform, opacity; }
+.play .void    { animation: void var(--T) linear both; will-change: transform, opacity; }
+.play .visions { animation: visions var(--T) linear both; will-change: transform, opacity; }
+.play .sparks  { animation: sparks var(--T) linear both; }
+.play .fade    { animation: fade var(--T) linear both; }
+.play .c1 { animation: c1 var(--T) linear both; }
+.play .c2 { animation: c2 var(--T) linear both; }
+.play .c3 { animation: c3 var(--T) linear both; }
+.play .sparks i { animation: rise var(--d) linear var(--w) infinite; will-change: transform, opacity; }
+
+@keyframes fade { 0% { opacity: 1 } 4% { opacity: 0 } 94% { opacity: 0 } 100% { opacity: 1 } }
+@keyframes cam {
+  0% { transform: scale(1.03) }
+  31% { transform: scale(1.15); animation-timing-function: ease-out }
+  32.5% { transform: scale(1.22) translate(-.5%, .4%) }
+  33% { transform: scale(1.22) translate(.5%, -.3%) }
+  33.6% { transform: scale(1.21) translate(-.3%, .2%) }
+  34.3% { transform: scale(1.2) translate(0, 0) }
+  100% { transform: scale(1.3) } }
+@keyframes glow {
+  0% { opacity: .25; transform: scale(.9) }
+  9% { opacity: .5; transform: scale(1) }   14% { opacity: .35; transform: scale(.95) }
+  19% { opacity: .65; transform: scale(1.05) } 23% { opacity: .45; transform: scale(1) }
+  27% { opacity: .8; transform: scale(1.1) }  31% { opacity: 1; transform: scale(1.3) }
+  32.5% { opacity: 1; transform: scale(1.8) } 35% { opacity: 0; transform: scale(2.6) }
+  100% { opacity: 0; transform: scale(2.6) } }
+@keyframes bubble {
+  0% { opacity: 0; transform: translateY(4%) scale(.9) }
+  5% { opacity: .9; transform: translateY(0) scale(.95) }
+  12% { transform: translateY(-3%) scale(.96) }  19% { transform: translateY(1%) scale(.97) }
+  25% { transform: translateY(-2%) scale(1) }    29% { opacity: 1; transform: translateY(0) scale(1.05) }
+  31.2% { transform: translate(-.6%, 0) scale(1.1) } 31.6% { transform: translate(.6%, 0) scale(1.12) }
+  32% { transform: translate(-.6%, 0) scale(1.15) }
+  32.5% { opacity: 0; transform: scale(1.3) }
+  100% { opacity: 0; transform: scale(1.3) } }
+@keyframes shatter {
+  0%, 32% { opacity: 0; transform: scale(.3) rotate(0) }
+  32.5% { opacity: 1; transform: scale(.55) rotate(0); animation-timing-function: cubic-bezier(.1,.7,.3,1) }
+  40% { opacity: .9; transform: scale(1.5) rotate(8deg) }
+  46% { opacity: 0; transform: scale(1.9) rotate(12deg) }
+  100% { opacity: 0; transform: scale(1.9) } }
+@keyframes flash { 0%, 31.8% { opacity: 0 } 32.5% { opacity: .95 } 36.5% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes dim { 0%, 33% { opacity: 0 } 38% { opacity: .7 } 100% { opacity: .7 } }
+@keyframes wings {
+  0%, 34% { opacity: 0; transform: scale(.12) }
+  37.5% { opacity: .6; transform: scale(.95); animation-timing-function: cubic-bezier(.2,.8,.3,1) }
+  43% { transform: scale(1.15) }
+  45% { opacity: .35 } 47% { opacity: .55; transform: scale(1.22) }
+  60% { opacity: .3; transform: scale(1.3) }
+  67% { opacity: 0; transform: scale(1.35) }
+  100% { opacity: 0 } }
+@keyframes enki {
+  0%, 32.4% { opacity: 0; transform: translateY(5%) scale(.86) }
+  33% { opacity: 1; transform: translateY(3%) scale(.92); animation-timing-function: cubic-bezier(.2,.8,.3,1) }
+  37.5% { transform: translateY(0) scale(.98) }
+  40% { transform: translateY(-1.5%) scale(1) }  44% { transform: translateY(-.5%) scale(1) }
+  47% { transform: translateY(-2.5%) scale(1.01) } 51% { transform: translateY(-1.5%) scale(1.01) }
+  61% { opacity: 1; transform: translateY(-3%) scale(1.03) }
+  67% { opacity: 0; transform: translateY(-4%) scale(1.05) }
+  100% { opacity: 0 } }
+@keyframes void {
+  0%, 61% { opacity: 0; transform: scale(1.18) rotate(3deg) }
+  69% { opacity: 1 }
+  100% { opacity: 1; transform: scale(1.02) rotate(-3deg) } }
+@keyframes visions {
+  0%, 66% { opacity: 0; transform: scale(.6) rotate(-30deg) }
+  74% { opacity: .9; transform: scale(1) rotate(0) }
+  100% { opacity: .9; transform: scale(1.12) rotate(40deg) } }
+@keyframes sparks { 0% { opacity: 0 } 6% { opacity: 1 } 60% { opacity: 1 } 66% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes rise {
+  0% { opacity: 0; transform: translate(0, 0) }
+  15% { opacity: 1 } 80% { opacity: .8 }
+  100% { opacity: 0; transform: translate(var(--x), -900%) } }
+@keyframes c1 { 0%, 5% { opacity: 0; transform: translateY(12px) } 9% { opacity: 1; transform: none } 26% { opacity: 1 } 29% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c2 { 0%, 41% { opacity: 0; transform: translateY(12px) } 45% { opacity: 1; transform: none } 60% { opacity: 1 } 63% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes c3 { 0%, 72% { opacity: 0; transform: translateY(12px) } 76% { opacity: 1; transform: none } 91% { opacity: 1 } 94% { opacity: 0 } 100% { opacity: 0 } }
+
+/* title card and controls */
+.card { inset: 0; display: grid; place-content: center; text-align: center; gap: 1.2em; color: #f3e6c4;
+  background: radial-gradient(ellipse at 50% 45%, rgba(40,25,5,.55), rgba(0,0,0,.92)); z-index: 5; transition: opacity .6s; }
+.card small { letter-spacing: .35em; font-size: clamp(10px, 1.2vw, 14px); color: #c9a75a; text-transform: uppercase; }
+.card h1 { font-size: clamp(28px, 6vw, 76px); font-weight: 700; letter-spacing: .06em; text-shadow: 0 0 30px rgba(255,190,80,.35); }
+.card button { justify-self: center; font: inherit; font-size: clamp(13px, 1.4vw, 17px); letter-spacing: .25em; color: #1a1206;
+  background: linear-gradient(#ffe39a, #d9a640); border: 0; border-radius: 999px; padding: .8em 2.2em; cursor: pointer; }
+.card button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.hidden { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .sparks { display: none } .play .cam { animation: none } }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="cam">
+    <img class="bg" src="shrine.webp" alt="">
+    <img class="bubble" src="bubble.webp" alt="">
+    <div class="glow"></div>
+    <img class="shatter" src="shatter.webp" alt="">
+  </div>
+  <div class="dim"></div>
+  <img class="wings" src="wings.webp" alt="">
+  <img class="enki" src="enki.webp" alt="Enki, eyes closed, floating with a demon wing and an angel wing">
+  <img class="void" src="void.webp" alt="">
+  <img class="visions" src="visions.webp" alt="">
+  <div class="sparks" id="sparks"></div>
+  <div class="flash"></div>
+  <p class="cap c1">At the cult&#8217;s shrine in Tervakia, <em>Enki</em> slept in a bubble of gold.</p>
+  <p class="cap c2">He woke with one wing of Hell, and one of Heaven.</p>
+  <p class="cap c3">Then the visions came. <em>Eight</em> of them.</p>
+  <div class="bars"></div>
+  <div class="fade"></div>
+  <div class="card" id="card">
+    <small>21 December · Tervakia</small>
+    <h1>The Waking</h1>
+    <button id="go">▶ PLAY</button>
+  </div>
+</div>
+<audio id="snd" src="enki.ogg" preload="auto"></audio>
+<script>
+const stage = document.getElementById('stage'), card = document.getElementById('card'),
+      go = document.getElementById('go'), snd = document.getElementById('snd'), sp = document.getElementById('sparks');
+for (let i = 0; i < 34; i++) {
+  const s = document.createElement('i'), d = 5 + Math.random() * 6;
+  s.style.left = (Math.random() * 100) + '%';
+  s.style.setProperty('--d', d + 's');
+  s.style.setProperty('--w', (-Math.random() * d) + 's');
+  s.style.setProperty('--x', ((Math.random() - .5) * 600) + '%');
+  s.style.scale = .5 + Math.random();
+  sp.appendChild(s);
+}
+const ready = Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+go.onclick = async () => {
+  go.disabled = true;
+  await Promise.race([ready, new Promise(r => setTimeout(r, 1500))]);
+  stage.classList.remove('play'); void stage.offsetWidth;  // restart every timed layer together
+  snd.currentTime = 0; snd.play().catch(() => {});
+  stage.classList.add('play'); card.classList.add('hidden');
+};
+stage.querySelector('.fade').addEventListener('animationend', () => {
+  go.textContent = '↻ AGAIN'; go.disabled = false; card.classList.remove('hidden');
+});
+</script>
+</body>
+</html>

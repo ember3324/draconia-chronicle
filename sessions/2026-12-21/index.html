@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prophecies in Tervakia · The Chronicle of Draconia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap">
+<style>
+/* A session film. Every scene (.sc) has its own timeline of length --d; in its keyframes 100% = --d.
+   The soundtrack is the master clock: the script starts each scene at its data-t, keeps its animations on the
+   audio's time, fades scenes in and out, and draws captions and particles from that same time. */
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+body { display: grid; place-items: center; font-family: Cinzel, Georgia, serif; }
+.stage { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; overflow: hidden; background: #000; contain: strict; }
+.stage > *, .sc > *, .cam > * { position: absolute; }
+.sc { inset: 0; opacity: 0; visibility: hidden; }
+.sc.on { visibility: visible; }
+.cam { inset: 0; }
+.cam img.bg, img.full { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.screen { mix-blend-mode: screen; }
+.play * { animation-duration: var(--d) !important; animation-timing-function: linear; animation-fill-mode: both; }
+
+/* shared looks */
+.rays { inset: -10% -10% 0 -10%; width: 120%; height: 110%; opacity: .5; transform-origin: 50% 0; }
+.vig { inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.65) 100%); }
+.grain { inset: -50%; width: 200%; height: 200%; background: url(grain.png); opacity: .07; mix-blend-mode: overlay;
+  animation: grain .5s steps(4) infinite; pointer-events: none; will-change: transform; }
+@keyframes grain { 0% { transform: translate(0,0) } 25% { transform: translate(-7%,4%) } 50% { transform: translate(5%,-6%) } 75% { transform: translate(-3%,-2%) } 100% { transform: translate(0,0) } }
+.bars { inset: 0; pointer-events: none; }
+.bars::before, .bars::after { content: ""; position: absolute; left: 0; right: 0; height: 7%; background: #000; }
+.bars::before { top: 0; } .bars::after { bottom: 0; }
+#caps { inset: 0; pointer-events: none; }
+#fx { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dim { inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,.25), rgba(0,0,0,.88)); opacity: 0; }
+.flash { inset: 0; background: #fff8e0; opacity: 0; }
+.black { inset: 0; background: #000; opacity: 0; }
+
+/* captions */
+.cap { position: absolute; left: 8%; right: 8%; bottom: 11.5%; text-align: center; color: #fff4d6; font-weight: 500; pointer-events: none;
+  font-size: clamp(14px, 2.4vw, 32px); letter-spacing: .04em; line-height: 1.35;
+  text-shadow: 0 0 2px #000, 0 2px 6px #000, 0 0 22px rgba(0,0,0,.9); }
+.cap span { display: inline-block; opacity: 0; white-space: pre; }
+.cap em { font-style: normal; color: #ffd36a; }
+.cap.warn { color: #ffd9cf; font-size: clamp(15px, 2.7vw, 36px); }
+.cap.big { bottom: 42%; font-size: clamp(22px, 4.4vw, 58px); font-weight: 700; color: #fff; }
+.cap.title { bottom: 40%; font-size: clamp(26px, 5vw, 66px); font-weight: 700; letter-spacing: .08em; }
+.cap.title small { display: block; font-size: .32em; letter-spacing: .4em; color: #d8b563; margin-top: .8em; }
+
+/* 1 · the map */
+#s1 { background: #0b0805; }
+#s1 .cam { transform-origin: 38% 62%; }
+.mapbox { left: 0; top: 5.55%; width: 100%; height: 88.9%; }
+.mapbox > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapbox img { filter: sepia(.25) brightness(.9); }
+.mapbox svg path { fill: none; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.pa { stroke: #9fdcff; stroke-width: 7; } .pa.g { stroke-width: 22; opacity: .35; filter: blur(6px); }
+.ps { stroke: #ff6a55; stroke-width: 7; } .ps.g { stroke-width: 22; opacity: .35; filter: blur(6px); }
+.tag { position: absolute; translate: -50% -100%; color: #fff; font-size: clamp(11px, 1.5vw, 20px); letter-spacing: .12em; opacity: 0;
+  text-shadow: 0 0 3px #000, 0 0 14px #000; white-space: nowrap; }
+.tag.a { left: 38.5%; top: 7.5%; color: #bfe8ff; } .tag.s { left: 18.9%; top: 29%; color: #ffb3a6; }
+.play#s1 .cam { animation-name: m-cam; }
+.play#s1 .pa { animation-name: m-a; } .play#s1 .ps { animation-name: m-s; }
+.play#s1 .tag.a { animation-name: m-ta; } .play#s1 .tag.s { animation-name: m-ts; }
+@keyframes m-cam { 0% { transform: scale(1.02) } 100% { transform: scale(1.12) } }
+@keyframes m-a { 0%, 27% { stroke-dashoffset: 1 } 59%, 100% { stroke-dashoffset: 0 } }
+@keyframes m-s { 0%, 51% { stroke-dashoffset: 1 } 93%, 100% { stroke-dashoffset: 0 } }
+@keyframes m-ta { 0%, 23% { opacity: 0; transform: translateY(8px) } 29%, 100% { opacity: 1; transform: none } }
+@keyframes m-ts { 0%, 47% { opacity: 0; transform: translateY(8px) } 53%, 100% { opacity: 1; transform: none } }
+
+/* 2 · Ignatia */
+.play#s2 .cam { animation-name: i-cam; }
+.heat { inset: 0; background: linear-gradient(to top, rgba(255,90,0,.35), transparent 55%); }
+.play#s2 .heat { animation-name: i-heat; }
+@keyframes i-cam { 0% { transform: scale(1.12) translateX(2%) } 100% { transform: scale(1.24) translateX(-2%) } }
+@keyframes i-heat { 0% { opacity: .5 } 20% { opacity: .9 } 40% { opacity: .6 } 60% { opacity: 1 } 80% { opacity: .7 } 100% { opacity: .9 } }
+
+/* 3 · forest   4 · tree */
+#s3 .cam { transform-origin: 56% 74%; }
+.play#s3 .cam { animation-name: f-cam; } .play#s3 .rays { animation-name: f-rays; }
+@keyframes f-cam { 0% { transform: scale(1.04) } 100% { transform: scale(1.22) } }
+@keyframes f-rays { 0% { opacity: .25; transform: rotate(-3deg) } 50% { opacity: .6 } 100% { opacity: .35; transform: rotate(3deg) } }
+.play#s4 .cam { animation-name: t-cam; } .play#s4 .rays { animation-name: f-rays; } .play#s4 .rune { animation-name: t-rune; }
+@keyframes t-cam { 0% { transform: scale(1.16) translateX(3%) } 100% { transform: scale(1.16) translateX(-3%) } }
+.rune { width: 9%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(120,230,255,.9), rgba(60,160,255,.35) 40%, transparent 70%); }
+@keyframes t-rune { 0% { opacity: .2 } 15% { opacity: .8 } 30% { opacity: .35 } 50% { opacity: .9 } 70% { opacity: .4 } 85% { opacity: .85 } 100% { opacity: .5 } }
+
+/* 5 · shrine (parallax: back plate + near pillars)   6 · the waking */
+#s5 .cam, #s6 .cam { transform-origin: 50% 36%; }
+.fore { inset: 0; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.bloom { inset: 0; width: 100%; height: 100%; }
+.play#s5 .cam { animation-name: h-cam; } .play#s5 .fore { animation-name: h-fore; } .play#s5 .bloom { animation-name: h-bloom; }
+@keyframes h-cam { 0% { transform: scale(.97) } 100% { transform: scale(1.03) } }
+@keyframes h-fore { 0% { transform: scale(1) } 100% { transform: scale(1.08) } }
+@keyframes h-bloom { 0% { opacity: .5 } 30% { opacity: .8 } 60% { opacity: .55 } 100% { opacity: .75 } }
+
+.glow { left: 50%; top: 33%; width: 30%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fffbe8 0%, #ffd76a 22%, rgba(255,170,40,.55) 45%, rgba(255,140,0,0) 70%); }
+.bubble { left: 50%; top: 33%; width: 23%; translate: -50% -50%; opacity: 0; }
+.shatter { left: 50%; top: 33%; width: 48%; translate: -50% -50%; opacity: 0; }
+.ring { left: 50%; top: 33%; width: 30%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, transparent 52%, rgba(255,240,200,.9) 60%, rgba(255,200,90,.4) 64%, transparent 70%); }
+.flare { left: -30%; width: 160%; top: 32.5%; height: 1.4%; translate: 0 -50%; opacity: 0;
+  background: radial-gradient(ellipse at 50% 50%, #fff 0%, rgba(255,226,150,.9) 12%, rgba(255,170,60,.35) 35%, transparent 70%); }
+.wings { left: 50%; top: 40%; width: 96%; translate: -50% -50%; opacity: 0; }
+.enkiw { left: 50%; top: 43%; width: 60%; aspect-ratio: 1451 / 997; translate: -50% -50%; opacity: 0; }
+.enkiw > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ebloom { left: 50%; top: 40.5%; width: 60%; aspect-ratio: 1451 / 997; translate: -50% -50%; opacity: 0; }
+.sweep { -webkit-mask: url(enki.webp) center / 100% 100% no-repeat; mask: url(enki.webp) center / 100% 100% no-repeat; overflow: hidden; }
+.sweep i { position: absolute; top: -20%; bottom: -20%; left: 0; width: 40%; transform: translateX(-150%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255,245,210,.75), transparent); mix-blend-mode: screen; }
+.void { inset: -4%; width: 108%; height: 108%; object-fit: cover; opacity: 0; }
+.visions { left: 50%; top: 46%; width: 42%; translate: -50% -50%; opacity: 0; }
+.play#s6 .cam { animation-name: w-cam; } .play#s6 .fore { animation-name: w-fore; } .play#s6 .bloom { animation-name: w-bloom; }
+.play#s6 .rays { animation-name: w-rays; }
+.play#s6 .glow { animation-name: w-glow; } .play#s6 .bubble { animation-name: w-bubble; } .play#s6 .shatter { animation-name: w-shatter; }
+.play#s6 .ring { animation-name: w-ring; } .play#s6 .flare { animation-name: w-flare; } .play#s6 .flash { animation-name: w-flash; }
+.play#s6 .dim { animation-name: w-dim; } .play#s6 .wings { animation-name: w-wings; } .play#s6 .enkiw { animation-name: w-enki; }
+.play#s6 .ebloom { animation-name: w-ebloom; } .play#s6 .sweep i { animation-name: w-sweep; }
+.play#s6 .void { animation-name: w-void; } .play#s6 .visions { animation-name: w-visions; }
+@keyframes w-cam { 0% { transform: scale(1.03) } 31% { transform: scale(1.15); animation-timing-function: ease-out }
+  32.5% { transform: scale(1.22) translate(-.5%, .4%) } 33% { transform: scale(1.22) translate(.5%, -.3%) }
+  33.6% { transform: scale(1.21) translate(-.3%, .2%) } 34.3% { transform: scale(1.2) } 100% { transform: scale(1.3) } }
+@keyframes w-fore { 0% { transform: scale(1.08) } 31% { transform: scale(1.3) } 32.5% { transform: scale(1.42) translate(-.8%, .6%) }
+  34% { transform: scale(1.4) } 62% { transform: scale(1.5); opacity: 1 } 68% { opacity: 0 } 100% { transform: scale(1.55); opacity: 0 } }
+@keyframes w-bloom { 0% { opacity: .5 } 31% { opacity: 1 } 34% { opacity: .5 } 62% { opacity: .4 } 68%, 100% { opacity: 0 } }
+@keyframes w-rays { 0% { opacity: .25; transform: rotate(-2deg) } 31% { opacity: .75 } 33% { opacity: 1 } 45% { opacity: .5 } 62% { opacity: .4; transform: rotate(2deg) } 68%, 100% { opacity: 0 } }
+@keyframes w-glow { 0% { opacity: .25; transform: scale(.9) } 9% { opacity: .5; transform: scale(1) } 14% { opacity: .35; transform: scale(.95) }
+  19% { opacity: .65; transform: scale(1.05) } 23% { opacity: .45; transform: scale(1) } 27% { opacity: .8; transform: scale(1.1) }
+  31% { opacity: 1; transform: scale(1.3) } 32.5% { opacity: 1; transform: scale(1.8) } 35% { opacity: 0; transform: scale(2.6) } 100% { opacity: 0 } }
+@keyframes w-bubble { 0% { opacity: 0; transform: translateY(4%) scale(.9) } 5% { opacity: .9; transform: translateY(0) scale(.95) }
+  12% { transform: translateY(-3%) scale(.96) } 19% { transform: translateY(1%) scale(.97) } 25% { transform: translateY(-2%) scale(1) }
+  29% { opacity: 1; transform: translateY(0) scale(1.05) } 31.2% { transform: translate(-.6%, 0) scale(1.1) }
+  31.6% { transform: translate(.6%, 0) scale(1.12) } 32% { transform: translate(-.6%, 0) scale(1.15) }
+  32.5% { opacity: 0; transform: scale(1.3) } 100% { opacity: 0; transform: scale(1.3) } }
+@keyframes w-shatter { 0%, 32% { opacity: 0; transform: scale(.3) } 32.5% { opacity: 1; transform: scale(.55); animation-timing-function: cubic-bezier(.1,.7,.3,1) }
+  40% { opacity: .9; transform: scale(1.5) rotate(8deg) } 46% { opacity: 0; transform: scale(1.9) rotate(12deg) } 100% { opacity: 0 } }
+@keyframes w-ring { 0%, 32.4% { opacity: 0; transform: scale(.2) } 32.6% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.1,.8,.3,1) }
+  38% { opacity: 0; transform: scale(4.5) } 100% { opacity: 0 } }
+@keyframes w-flare { 0%, 32.3% { opacity: 0; transform: scaleX(.1) } 32.6% { opacity: 1; transform: scaleX(1) } 37% { opacity: 0; transform: scaleX(1.3) } 100% { opacity: 0 } }
+@keyframes w-flash { 0%, 31.8% { opacity: 0 } 32.5% { opacity: .95 } 36.5% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes w-dim { 0%, 33% { opacity: 0 } 38% { opacity: .7 } 100% { opacity: .7 } }
+@keyframes w-wings { 0%, 34% { opacity: 0; transform: scale(.12) } 37.5% { opacity: .6; transform: scale(.95); animation-timing-function: cubic-bezier(.2,.8,.3,1) }
+  43% { transform: scale(1.15) } 45% { opacity: .35 } 47% { opacity: .55; transform: scale(1.22) } 60% { opacity: .3; transform: scale(1.3) }
+  67% { opacity: 0; transform: scale(1.35) } 100% { opacity: 0 } }
+/* mask reveal from the bubble outward, idle float, then dissolve into the visions */
+@keyframes w-enki { 0%, 32.4% { opacity: 1; clip-path: circle(0% at 50% 36%); transform: translateY(3%) scale(.92) }
+  37% { clip-path: circle(80% at 50% 36%); transform: translateY(0) scale(.98); animation-timing-function: cubic-bezier(.2,.8,.3,1) }
+  40% { transform: translateY(-1.5%) scale(1) } 44% { transform: translateY(-.5%) scale(1) }
+  47% { transform: translateY(-2.5%) scale(1.01) } 51% { transform: translateY(-1.5%) scale(1.01) }
+  57% { opacity: 1; clip-path: circle(80% at 50% 36%); transform: translateY(-3%) scale(1.02) }
+  66% { opacity: 0; clip-path: circle(0% at 50% 36%); transform: translateY(-4%) scale(1.06) } 100% { opacity: 0; clip-path: circle(0% at 50% 36%) } }
+@keyframes w-ebloom { 0%, 33% { opacity: 0 } 36% { opacity: 1 } 42% { opacity: .45 } 48% { opacity: .8 } 54% { opacity: .45 } 60% { opacity: .9 } 66%, 100% { opacity: 0 } }
+@keyframes w-sweep { 0%, 41% { transform: translateX(-150%) skewX(-18deg) } 50% { transform: translateX(300%) skewX(-18deg) } 100% { transform: translateX(300%) skewX(-18deg) } }
+@keyframes w-void { 0%, 59% { opacity: 0; transform: scale(1.18) rotate(3deg) } 68% { opacity: 1 } 100% { opacity: 1; transform: scale(1.02) rotate(-3deg) } }
+@keyframes w-visions { 0%, 66% { opacity: 0; transform: scale(.6) rotate(-30deg) } 74% { opacity: .9; transform: scale(1) rotate(0) } 100% { opacity: .9; transform: scale(1.12) rotate(40deg) } }
+
+/* 7 · feast and the fireball */
+#s7 .cam { transform-origin: 50% 45%; }
+.fireball { left: 50%; top: 40%; width: 60%; translate: -50% -50%; opacity: 0; }
+.blast { left: 50%; top: 46%; width: 70%; translate: -50% -50%; opacity: 0; }
+.sang { left: 50%; bottom: 0; width: 66%; translate: -50% 0; opacity: 0; transform-origin: 50% 100%; }
+.play#s7 .cam { animation-name: p-cam; } .play#s7 .dim { animation-name: p-dim; } .play#s7 .fireball { animation-name: p-fire; }
+.play#s7 .flash { animation-name: p-flash; } .play#s7 .blast { animation-name: p-blast; } .play#s7 .sang { animation-name: p-sang; }
+.play#s7 .ring { animation-name: p-ring; } .play#s7 .flare { animation-name: p-flare; }
+#s7 .ring { top: 46%; } #s7 .flare { top: 46%; }
+@keyframes p-cam { 0% { transform: scale(1.04) } 62% { transform: scale(1.12) } 69.4% { transform: scale(1.15) }
+  69.7% { transform: scale(1.18) translate(-.7%, .5%) } 70.2% { transform: scale(1.18) translate(.7%, -.4%) }
+  70.8% { transform: scale(1.17) translate(-.4%, .3%) } 71.6% { transform: scale(1.16) } 100% { transform: scale(1.2) } }
+@keyframes p-dim { 0%, 52% { opacity: 0 } 60% { opacity: .6 } 69% { opacity: .7 } 74% { opacity: 1 } 100% { opacity: 1 } }
+@keyframes p-fire { 0%, 62% { opacity: 0; transform: translate(-75%, -60%) scale(.55) } 62.5% { opacity: 1 }
+  69.4% { opacity: 1; transform: translate(0, 0) scale(1.05) } 69.8% { opacity: 0; transform: translate(4%, 3%) scale(1.15) } 100% { opacity: 0 } }
+@keyframes p-flash { 0%, 69.3% { opacity: 0 } 69.6% { opacity: .9 } 73% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes p-blast { 0%, 69.4% { opacity: 0; transform: scale(.3) } 69.7% { opacity: 1; transform: scale(.7); animation-timing-function: cubic-bezier(.1,.7,.3,1) }
+  76% { opacity: .85; transform: scale(1.6) rotate(10deg) } 82% { opacity: 0; transform: scale(1.9) rotate(14deg) } 100% { opacity: 0 } }
+@keyframes p-sang { 0%, 68% { opacity: 0; transform: translateY(35%) scale(1.15) } 68.4% { opacity: 1 }
+  69.8% { transform: translateY(0) scale(1); animation-timing-function: ease-out } 70.4% { transform: translateY(1.2%) scale(1) }
+  71.2% { transform: translateY(0) scale(1) } 86% { opacity: 1; transform: translateY(-.5%) scale(1.01) } 93% { opacity: 0; transform: translateY(-1%) scale(1.02) } 100% { opacity: 0 } }
+@keyframes p-ring { 0%, 69.5% { opacity: 0; transform: scale(.2) } 69.7% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.1,.8,.3,1) } 74% { opacity: 0; transform: scale(5) } 100% { opacity: 0 } }
+@keyframes p-flare { 0%, 69.5% { opacity: 0; transform: scaleX(.1) } 69.8% { opacity: 1; transform: scaleX(1) } 73% { opacity: 0; transform: scaleX(1.3) } 100% { opacity: 0 } }
+
+/* 9 · the Watcher */
+#s9 .cam { transform-origin: 50% 55%; }
+.redpulse { inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(150,0,0,.55) 100%); opacity: 0; }
+.slash { left: 50%; top: 48%; width: 115%; translate: -50% -50%; opacity: 0; transform-origin: 0% 100%; }
+.play#s9 .cam { animation-name: x-cam; } .play#s9 .redpulse { animation-name: x-red; } .play#s9 .slash { animation-name: x-slash; }
+.play#s9 .flash { animation-name: x-flash; } .play#s9 .black { animation-name: x-black; }
+@keyframes x-cam { 0% { transform: scale(1.02) } 50% { transform: scale(1.1) } 87% { transform: scale(1.18) } 88.2% { transform: scale(1.2) translate(-.6%, .4%) } 100% { transform: scale(1.2) } }
+@keyframes x-red { 0%, 30% { opacity: 0 } 34% { opacity: .7 } 42% { opacity: .35 } 50% { opacity: .75 } 58% { opacity: .35 } 66% { opacity: .8 } 75% { opacity: .5 } 87% { opacity: .9 } 88%, 100% { opacity: 0 } }
+@keyframes x-slash { 0%, 87.9% { opacity: 0; transform: scale(0, 3) } 88.1% { opacity: 1; transform: scale(.7, 3) } 88.5% { opacity: 1; transform: scale(1, 2.4) } 89.4% { opacity: 0; transform: scale(1, 1) } 100% { opacity: 0 } }
+@keyframes x-flash { 0%, 88% { opacity: 0 } 88.3% { opacity: .85 } 88.7% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes x-black { 0%, 88.6% { opacity: 0 } 88.8%, 100% { opacity: 1 } }
+
+/* 10 · end */
+.play#s10 .cam { animation-name: e-cam; }
+@keyframes e-cam { 0% { transform: scale(1.12) } 100% { transform: scale(1.0) } }
+
+/* title card, progress */
+.card { inset: 0; display: grid; place-content: center; text-align: center; gap: 1.1em; color: #f3e6c4; z-index: 5; transition: opacity .6s;
+  background: radial-gradient(ellipse at 50% 45%, rgba(40,25,5,.5), rgba(0,0,0,.92)), url(end.webp) center / cover; }
+.card small { letter-spacing: .35em; font-size: clamp(10px, 1.2vw, 14px); color: #c9a75a; text-transform: uppercase; }
+.card h1 { font-size: clamp(26px, 5.4vw, 70px); font-weight: 700; letter-spacing: .05em; text-shadow: 0 0 30px rgba(255,190,80,.35); }
+.card p { font-size: clamp(11px, 1.2vw, 15px); color: #d9c9a2; letter-spacing: .06em; }
+.card button { justify-self: center; font: inherit; font-size: clamp(13px, 1.4vw, 17px); letter-spacing: .25em; color: #1a1206;
+  background: linear-gradient(#ffe39a, #d9a640); border: 0; border-radius: 999px; padding: .8em 2.2em; cursor: pointer; }
+.card button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.hidden { opacity: 0; pointer-events: none; }
+.bar { left: 0; right: 0; bottom: 0; height: 7%; z-index: 4; cursor: pointer; display: flex; align-items: flex-end; opacity: .0; transition: opacity .4s; }
+.stage:hover .bar { opacity: 1; }
+.bar b { display: block; height: 3px; width: 0; background: #d9a640; }
+@media (prefers-reduced-motion: reduce) { #fx, .grain { display: none } }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <section class="sc" id="s1" data-t="0" data-d="11.2">
+    <div class="cam"><div class="mapbox">
+      <img src="map.webp" alt="The world map of Draconia">
+      <svg viewBox="0 0 1774 887" preserveAspectRatio="none" aria-hidden="true">
+        <path class="pa g" pathLength="1" d="M683,150 C800,120 960,105 1130,180"/>
+        <path class="pa" pathLength="1" d="M683,150 C800,120 960,105 1130,180"/>
+        <path class="ps g" pathLength="1" d="M335,300 C390,470 370,620 300,770 C520,830 820,800 1140,790"/>
+        <path class="ps" pathLength="1" d="M335,300 C390,470 370,620 300,770 C520,830 820,800 1140,790"/>
+      </svg>
+      <span class="tag a">ALEXANDER</span><span class="tag s">SANGUINE</span>
+    </div></div>
+  </section>
+
+  <section class="sc" id="s2" data-t="10.6" data-d="8.4">
+    <div class="cam"><img class="bg" src="ignatia.webp" alt=""></div>
+    <div class="heat screen"></div>
+  </section>
+
+  <section class="sc" id="s3" data-t="18.6" data-d="9.6">
+    <div class="cam"><img class="bg" src="forest.webp" alt=""></div>
+    <img class="rays screen" src="rays.webp" alt="">
+  </section>
+
+  <section class="sc" id="s4" data-t="27.6" data-d="10">
+    <div class="cam"><img class="bg" src="tree.webp" alt="">
+      <i class="rune screen" style="left:58.5%;top:38%"></i><i class="rune screen" style="left:39%;top:38%;width:5%"></i>
+      <i class="rune screen" style="left:44%;top:36%;width:5%"></i><i class="rune screen" style="left:69%;top:37%;width:5%"></i>
+      <i class="rune screen" style="left:73.5%;top:40%;width:5%"></i></div>
+    <img class="rays screen" src="rays.webp" alt="">
+  </section>
+
+  <section class="sc" id="s5" data-t="37" data-d="7.4">
+    <div class="cam"><img class="bg" src="shrine-back.webp" alt=""><img class="bloom screen" src="shrine-bloom.webp" alt=""></div>
+    <img class="fore" src="fore.webp" alt="">
+  </section>
+
+  <section class="sc" id="s6" data-t="44" data-d="16">
+    <div class="cam">
+      <img class="bg" src="shrine-back.webp" alt="">
+      <img class="bloom screen" src="shrine-bloom.webp" alt="">
+      <div class="glow screen"></div>
+      <img class="bubble screen" src="bubble.webp" alt="">
+      <img class="shatter screen" src="shatter.webp" alt="">
+    </div>
+    <img class="rays screen" src="rays.webp" alt="">
+    <img class="fore" src="fore.webp" alt="">
+    <div class="dim"></div>
+    <img class="wings screen" src="wings.webp" alt="">
+    <img class="ebloom screen" src="enki-bloom.webp" alt="">
+    <div class="enkiw">
+      <img src="enki.webp" alt="Enki, eyes closed, floating with a demon wing and an angel wing">
+      <div class="sweep"><i></i></div>
+    </div>
+    <div class="ring screen"></div>
+    <div class="flare screen"></div>
+    <img class="void" src="void.webp" alt="">
+    <img class="visions screen" src="visions.webp" alt="">
+    <div class="flash"></div>
+  </section>
+
+  <section class="sc" id="s7" data-t="59.6" data-d="19">
+    <div class="cam"><img class="bg" src="feast.webp" alt=""></div>
+    <div class="dim"></div>
+    <img class="blast screen" src="blast.webp" alt="">
+    <img class="sang" src="sanguine.webp" alt="Sanguine, seen from behind, arms thrown wide">
+    <img class="fireball screen" src="fireball.webp" alt="">
+    <div class="ring screen"></div>
+    <div class="flare screen"></div>
+    <div class="flash"></div>
+  </section>
+
+  <section class="sc" id="s9" data-t="78" data-d="18">
+    <div class="cam"><img class="bg" src="aftermath.webp" alt=""></div>
+    <div class="redpulse"></div>
+    <img class="slash screen" src="slash.webp" alt="">
+    <div class="flash" style="background:#eef6ff"></div>
+    <div class="black"></div>
+  </section>
+
+  <section class="sc" id="s10" data-t="96" data-d="7">
+    <div class="cam"><img class="bg" src="end.webp" alt=""></div>
+  </section>
+
+  <canvas id="fx"></canvas>
+  <div id="caps"></div>
+  <div class="vig"></div>
+  <div class="grain"></div>
+  <div class="bars"></div>
+  <div class="bar" id="bar"><b id="prog"></b></div>
+  <div class="card" id="card">
+    <small>Session · 21 December</small>
+    <h1>Prophecies in Tervakia</h1>
+    <p>A short film of what happened. Sound on.</p>
+    <button id="go">▶ PLAY</button>
+  </div>
+</div>
+<audio id="snd" src="film.ogg" preload="auto"></audio>
+<script>
+const END = 103;
+const stage = document.getElementById('stage'), card = document.getElementById('card'), go = document.getElementById('go'),
+      snd = document.getElementById('snd'), prog = document.getElementById('prog');
+const SC = [...document.querySelectorAll('.sc')].map(el => ({ el, t: +el.dataset.t, d: +el.dataset.d, on: false, anims: [] }));
+SC.forEach(s => s.el.style.setProperty('--d', s.d + 's'));
+
+// ---- captions: [from, to, html, class] -------------------------------------------------------------
+const CAPS = [
+  [0.8, 4.8, 'The Crimson Grove no longer walked one road.'],
+  [5.0, 7.9, '<em>Alexander</em> turned toward Cryovast.'],
+  [8.1, 10.8, '<em>Sanguine</em> left the Empire and went south.'],
+  [11.4, 18.2, 'Ignatia burned hotter than he remembered.'],
+  [19.4, 23.4, 'In Tervakia, the forest knew him.'],
+  [23.6, 27.8, 'It warned him, and fed him. <em>Fargoth</em> remembered his friend.'],
+  [28.4, 32.4, 'The Ancient Tree stood empty.'],
+  [32.6, 37.0, 'The cult had fought the Muscle Geese, and moved on.'],
+  [37.8, 43.6, 'A hooded cultist led him to their new temple.'],
+  [44.8, 48.6, 'There, <em>Enki</em> slept in a bubble of gold.'],
+  [50.8, 53.8, 'He woke as a boy. One wing of Hell, one of Heaven.'],
+  [55.3, 59.4, 'Eight visions. Only Enki saw them clearly.'],
+  [60.6, 64.8, 'Then Enki, being Enki, called for a party.'],
+  [65.0, 69.2, 'They danced, drank and feasted.'],
+  [73.8, 77.8, 'A fireball from the dark. <em>Sanguine</em> stepped in front of it.'],
+  [78.8, 83.0, '<em>Yin Shen</em>, a Watcher. They stop calamities before they happen.'],
+  [83.4, 87.4, '\u201cEnki will start a war between Heaven and Hell.\u201d', 'warn'],
+  [87.8, 91.6, '\u201cSanguine will destroy the world to revive Melancholy.\u201d', 'warn'],
+  [92.0, 93.85, '\u201cYou must not kill L\u2014\u201d', 'big cut'],
+  [97.0, 102.4, 'To be continued<small>The Chronicle of Draconia \u00b7 21 December</small>', 'title'],
+];
+const capsEl = document.getElementById('caps');
+const CAPN = CAPS.map(([a, b, html, cls = '']) => {
+  const p = document.createElement('p'); p.className = 'cap ' + cls; p.innerHTML = html;
+  // split text nodes into word spans, keeping <em>/<small> wrappers
+  const words = [];
+  (function walk(n) {
+    for (const c of [...n.childNodes]) {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.append(w); return; }
+          const s = document.createElement('span'); s.textContent = w; words.push(s); f.append(s); });
+        c.replaceWith(f);
+      } else walk(c);
+    }
+  })(p);
+  p.style.display = 'none'; capsEl.append(p);
+  return { a, b, p, words, cut: cls.includes('cut') };
+});
+const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
+function drawCaps(t) {
+  for (const c of CAPN) {
+    const live = t >= c.a - .05 && t <= c.b;
+    c.p.style.display = live ? '' : 'none'; if (!live) continue;
+    const out = c.cut ? 1 : clamp((c.b - t) / .5);
+    c.words.forEach((w, i) => { const k = clamp((t - c.a - i * .07) / .4);
+      w.style.opacity = k * out; w.style.transform = `translateY(${(1 - k) * .4}em)`; });
+  }
+}
+
+// ---- particles: computed from time, so any frame can be drawn on its own -------------------------------
+const cv = document.getElementById('fx'), cx = cv.getContext('2d');
+let W = 1, H = 1;
+function fit() { const r = stage.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 1.5);
+  W = cv.width = Math.round(r.width * k); H = cv.height = Math.round(r.height * k); }
+addEventListener('resize', fit); fit();
+const SPR = {};
+function spr(col) { if (SPR[col]) return SPR[col];
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.18, col); r.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64); return SPR[col] = c; }
+const R = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+const wob = (i, a) => Math.sin(a * 1.7 + i * 3.1) + .5 * Math.sin(a * 3.3 + i * 1.3);
+const BRAZ = [[.288, .58], [.32, .513], [.398, .478], [.601, .478], [.688, .513], [.712, .58]];
+// kinds: rise / drift / petal / feather (streams), spiral (into a point), burst (one moment), orbit (ribbons)
+const E = [
+  { k: 'drift', t0: 0, t1: 10.8, life: 6, rate: 10, x0: 0, x1: 1, y0: .1, y1: .9, vx: .01, vy: -.006, tw: .01, s: .004, col: 'rgba(255,230,180,.6)', a: .5 },
+  { k: 'rise', t0: 10.6, t1: 18.8, life: 3.2, rate: 45, x0: 0, x1: 1, y0: .85, y1: 1.02, vx: .01, vy: -.2, tw: .03, s: .006, col: 'rgba(255,130,30,.9)', a: 1, cam: '#s2 .cam' },
+  { k: 'petal', t0: 18.6, t1: 28.0, life: 5, rate: 9, x0: .05, x1: 1.05, y0: -.05, y1: .4, vx: -.05, vy: .08, tw: .04, s: .007, col: '#9fd65a', a: .9 },
+  { k: 'drift', t0: 18.6, t1: 28.0, life: 5, rate: 14, x0: 0, x1: 1, y0: .1, y1: .8, vx: .006, vy: -.01, tw: .015, s: .004, col: 'rgba(240,255,170,.8)', a: .7 },
+  { k: 'drift', t0: 27.6, t1: 37.4, life: 6, rate: 16, x0: .1, x1: .9, y0: .1, y1: .7, vx: .004, vy: -.008, tw: .012, s: .004, col: 'rgba(255,240,200,.7)', a: .6 },
+  { k: 'rise', t0: 27.6, t1: 37.4, life: 3, rate: 8, x0: .52, x1: .65, y0: .36, y1: .42, vx: 0, vy: -.06, tw: .02, s: .006, col: 'rgba(110,220,255,.9)', a: .9, cam: '#s4 .cam' },
+  { k: 'rise', t0: 37, t1: 60, life: 2.2, rate: 30, pts: BRAZ, spread: .012, vx: .004, vy: -.11, tw: .012, s: .005, col: 'rgba(255,150,40,.95)', a: 1, cam: '#s5 .cam', cam2: '#s6 .cam', sw: 44 },
+  { k: 'spiral', t0: 46.4, t1: 49.15, life: 1.5, rate: 60, px: .5, py: .33, r0: .2, w: 5, s: .004, col: 'rgba(255,215,110,.95)', a: 1, cam: '#s6 .cam' },
+  { k: 'burst', t0: 49.2, n: 170, life: 2.4, px: .5, py: .33, v: .9, drag: 2.6, g: .08, s: .0035, col: 'rgba(255,215,120,1)', a: 1 },
+  { k: 'orbit', t0: 49.9, t1: 53.8, n: 3, cx: .5, cy: .42, rx: .21, ry: .08, w: 2.3, s: .004, cols: ['rgba(255,210,110,1)', 'rgba(255,90,60,1)', 'rgba(255,250,235,1)'] },
+  { k: 'feather', t0: 49.5, t1: 55.5, life: 4, rate: 4, x0: .2, x1: .8, y0: .05, y1: .3, vx: 0, vy: .1, tw: .05, s: .012, col: 'rgba(255,250,240,.95)', a: .9 },
+  { k: 'rise', t0: 53.2, t1: 54.9, life: 1.6, rate: 140, x0: .33, x1: .67, y0: .12, y1: .76, vx: 0, vy: -.12, tw: .03, s: .005, col: 'rgba(220,210,255,1)', a: 1 },
+  { k: 'spiral', t0: 54.5, t1: 60.2, life: 3, rate: 30, px: .5, py: .46, r0: .45, w: 1.6, s: .004, col: 'rgba(225,215,255,.9)', a: .8 },
+  { k: 'petal', t0: 59.6, t1: 70.5, life: 5, rate: 10, x0: 0, x1: 1.1, y0: -.05, y1: .3, vx: -.04, vy: .09, tw: .05, s: .007, col: '#e8344a', a: .9 },
+  { k: 'rise', t0: 59.6, t1: 78, life: 2.4, rate: 18, pts: BRAZ, spread: .02, vx: 0, vy: -.1, tw: .02, s: .005, col: 'rgba(255,160,50,.95)', a: 1, cam: '#s7 .cam' },
+  { k: 'burst', t0: 72.8, n: 150, life: 2.2, px: .5, py: .46, v: 1.1, drag: 2.4, g: .12, s: .0032, col: 'rgba(255,140,40,1)', a: 1 },
+  { k: 'rise', t0: 73, t1: 96, life: 3.5, rate: 14, x0: .1, x1: .9, y0: .6, y1: 1, vx: .006, vy: -.07, tw: .03, s: .005, col: 'rgba(255,120,40,.9)', a: .8, end: 93.9 },
+  { k: 'drift', t0: 96, t1: 103, life: 5, rate: 8, x0: 0, x1: 1, y0: .1, y1: .7, vx: .003, vy: -.004, tw: .01, s: .004, col: 'rgba(255,230,200,.7)', a: .6 },
+];
+const MX = {};
+function camMap(sel) { // where a point drawn on a scene's plate is now, through that scene's camera transform
+  if (MX[sel] !== undefined) return MX[sel];
+  const el = document.querySelector(sel); const st = getComputedStyle(el);
+  if (st.transform === 'none') return MX[sel] = null;
+  const [ox, oy] = st.transformOrigin.split(' ').map(parseFloat), r = el.getBoundingClientRect(), pr = stage.getBoundingClientRect();
+  const m = new DOMMatrix(st.transform), sx = W / pr.width, sy = H / pr.height;
+  return MX[sel] = (x, y) => { const p = m.transformPoint(new DOMPoint(x * pr.width - ox, y * pr.height - oy)); return [(p.x + ox) / pr.width, (p.y + oy) / pr.height]; };
+}
+function dot(x, y, r, col, a) { if (a <= 0) return; r *= 1.6; cx.globalAlpha = a; cx.drawImage(spr(col), x * W - r * W, y * H - r * W, 2 * r * W, 2 * r * W); }
+function line(x1, y1, x2, y2, w, col, a) { cx.globalAlpha = a; cx.strokeStyle = col; cx.lineWidth = w * W; cx.beginPath(); cx.moveTo(x1 * W, y1 * H); cx.lineTo(x2 * W, y2 * H); cx.stroke(); }
+function drawFx(t) {
+  for (const k in MX) delete MX[k];
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
+  const asp = W / H;
+  for (const e of E) {
+    const life = e.life || 0, tEnd = (e.end ?? Infinity);
+    if (t > tEnd) continue;
+    if (e.k === 'burst') {
+      const age = t - e.t0; if (age < 0 || age > life) continue;
+      for (let i = 0; i < e.n; i++) {
+        const an = R(i, 1) * 6.283, sp = e.v * (.25 + R(i, 2)), d = q => sp * (1 - Math.exp(-e.drag * q)) / e.drag;
+        const p = q => [e.px + Math.cos(an) * d(q) * .5, e.py + Math.sin(an) * d(q) * .5 * asp + e.g * q * q];
+        const u = age / life, a = e.a * (1 - u) * (1 - u), [x, y] = p(age), [x0, y0] = p(Math.max(0, age - .05));
+        line(x0, y0, x, y, e.s * .5, e.col, a * .8); dot(x, y, e.s * (.6 + R(i, 3)), e.col, a);
+      }
+      continue;
+    }
+    if (e.k === 'orbit') {
+      if (t < e.t0 || t > e.t1) continue;
+      const env = clamp((t - e.t0) / .6) * clamp((e.t1 - t) / .8);
+      for (let i = 0; i < e.n; i++) {
+        let px, py;
+        for (let j = 0; j < 22; j++) {
+          const an = e.w * (t - j * .018) + i * 2.094, tilt = .35 * Math.sin(i * 1.7 + 1);
+          const x = e.cx + e.rx * Math.cos(an), y = e.cy + e.ry * Math.sin(an) * asp * .5 + tilt * e.rx * Math.cos(an) * .4;
+          if (j) line(px, py, x, y, e.s * (1 - j / 22), e.cols[i], env * (1 - j / 22) * .9);
+          else dot(x, y, e.s * 2.2, e.cols[i], env);
+          px = x; py = y;
+        }
+      }
+      continue;
+    }
+    if (t < e.t0) continue;
+    const map = e.cam ? camMap(e.sw && t >= e.sw ? e.cam2 : e.cam) : null;
+    const i0 = Math.max(0, Math.ceil((t - life - e.t0) * e.rate)), i1 = Math.floor((Math.min(t, e.t1) - e.t0) * e.rate);
+    for (let i = i0; i <= i1; i++) {
+      const age = t - (e.t0 + i / e.rate); if (age < 0 || age > life) continue;
+      const u = age / life, fade = clamp(u / .15) * clamp((1 - u) / .35);
+      if (e.k === 'spiral') {
+        const p = q => { const uu = q / life, rad = e.r0 * Math.pow(1 - uu, 1.3) * (.7 + .6 * R(i, 2)), an = R(i, 1) * 6.283 + e.w * q;
+          let x = e.px + Math.cos(an) * rad, y = e.py + Math.sin(an) * rad * asp * .55;
+          return map ? map(x, y) : [x, y]; };
+        const [x, y] = p(age), [x0, y0] = p(Math.max(0, age - .06));
+        line(x0, y0, x, y, e.s * .6, e.col, e.a * fade * .7); dot(x, y, e.s, e.col, e.a * fade); continue;
+      }
+      let bx, by;
+      if (e.pts) { const pt = e.pts[Math.floor(R(i, 5) * e.pts.length)]; bx = pt[0] + (R(i, 1) - .5) * e.spread; by = pt[1]; }
+      else { bx = e.x0 + R(i, 1) * (e.x1 - e.x0); by = e.y0 + R(i, 2) * (e.y1 - e.y0); }
+      if (map) [bx, by] = map(bx, by);
+      const x = bx + e.vx * age + e.tw * wob(i, age * 1.3) * (e.k === 'rise' ? u + .2 : 1), y = by + e.vy * age * (e.k === 'rise' ? 1 + u : 1);
+      const sz = e.s * (.5 + R(i, 3));
+      if (e.k === 'petal' || e.k === 'feather') {
+        cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = e.a * fade; cx.fillStyle = e.col;
+        cx.save(); cx.translate(x * W, y * H); cx.rotate(R(i, 4) * 6 + age * (1.5 + R(i, 6) * 2) * (e.k === 'feather' ? .6 : 1));
+        cx.beginPath(); cx.ellipse(0, 0, sz * W * (e.k === 'feather' ? 1.6 : 1), sz * W * (e.k === 'feather' ? .35 : .5), 0, 0, 6.283); cx.fill();
+        cx.restore(); cx.globalCompositeOperation = 'lighter';
+      } else dot(x, y, sz, e.col, e.a * fade);
+    }
+  }
+  cx.globalAlpha = 1;
+}
+
+// ---- the clock and the scenes --------------------------------------------------------------------------
+let playing = false, frozen = null, perf0 = 0, useAudio = true;
+const clock = () => frozen ?? (!playing ? 0 : useAudio && !snd.paused ? snd.currentTime : (performance.now() - perf0) / 1000);
+function render(t) {
+  for (const s of SC) {
+    const local = t - s.t, on = local > -.05 && local < s.d + .05;
+    if (on && !s.on) { s.el.classList.add('on', 'play'); s.on = true; s.anims = s.el.getAnimations({ subtree: true }); }
+    if (!on && s.on) { s.el.classList.remove('on', 'play'); s.on = false; s.anims = []; }
+    if (!on) continue;
+    s.el.style.opacity = Math.min(clamp((local + .05) / .8), s.t + s.d >= END - .1 ? 1 : clamp((s.d - local) / .8));
+    const ms = Math.max(0, local) * 1000;
+    for (const a of s.anims) {
+      if (frozen != null) { a.pause(); a.currentTime = ms; }
+      else { if (a.playState === 'paused') a.play(); if (Math.abs((a.currentTime ?? 0) - ms) > 60) a.currentTime = ms; }
+    }
+  }
+  drawCaps(t); drawFx(t); prog.style.width = (100 * t / END) + '%';
+}
+function loop() {
+  if (!playing) return;
+  const t = clock(); render(t);
+  if (t >= END) { stop(); return; }
+  requestAnimationFrame(loop);
+}
+function stop() { playing = false; snd.pause(); go.textContent = '\u21bb AGAIN'; go.disabled = false; card.classList.remove('hidden'); }
+const ready = Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+async function start(at = 0) {
+  go.disabled = true; frozen = null;
+  await Promise.race([ready, new Promise(r => setTimeout(r, 2500))]);
+  snd.currentTime = at; useAudio = true;
+  try { await snd.play(); } catch { useAudio = false; }
+  perf0 = performance.now() - at * 1000; playing = true; card.classList.add('hidden'); requestAnimationFrame(loop);
+}
+go.onclick = () => start(0);
+document.getElementById('bar').onclick = e => { const r = e.currentTarget.getBoundingClientRect(), at = END * (e.clientX - r.left) / r.width;
+  if (playing) { snd.currentTime = at; perf0 = performance.now() - at * 1000; } else start(at); };
+window.seek = t => { frozen = t; card.style.transition = 'none'; card.classList.add('hidden'); render(t); return t; };  // freeze one frame (for checking)
+if (location.hash === '#waking') go.onclick = () => start(43.4);
+</script>
+</body>
+</html>

@@ -160,7 +160,8 @@ body.painted{background:var(--night);overflow-x:clip}
 .scenic{position:relative;isolation:isolate;padding-top:clamp(160px,21vw,320px);text-shadow:0 2px 6px #100f14}
 .scenery{position:absolute;inset:0 calc(50% - 50vw);z-index:-1;overflow:hidden;pointer-events:none;background:var(--night)}
 .scenery::before,.scenery::after{content:"";position:absolute;inset:0}
-.scenery::before{background:var(--bg) center 42% / cover no-repeat}
+.scenery{background-size:0 0}
+.scenery::before{background-image:inherit;background-position:center 42%;background-size:cover;background-repeat:no-repeat}
 .scenery::after{background:linear-gradient(#100f1426,#100f14cc clamp(160px,21vw,320px),var(--night))}
 @media(max-width:560px),(max-height:500px){
  .scenic{padding-top:112px}

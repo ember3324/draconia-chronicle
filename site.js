@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
-const menu = $('.menu'), nav = $('#primary'), narrow = matchMedia('(max-width: 760px)');
+const menu = $('.menu'), nav = $('#primary'), narrow = matchMedia('(max-width: 1100px)');
 const open = on => { nav.hidden = narrow.matches && !on; menu.hidden = !narrow.matches; menu.setAttribute('aria-expanded', String(on)); };
 open(false);
 menu.onclick = () => open(nav.hidden);
@@ -38,12 +38,13 @@ const q = $('#q');
 if (q) {
   const rows = all('li[data-name]'), groups = all('.names');
   const filter = () => {
-    const term = q.value.trim().toLowerCase();
+    const term = q.value.trim().toLowerCase().replace(/[‘’]/g, "'");
     rows.forEach(r => { r.hidden = !r.dataset.name.includes(term); });
     groups.forEach(g => { g.hidden = g.previousElementSibling.hidden = !g.querySelector('li:not([hidden])'); });
     const n = rows.filter(r => !r.hidden).length;
     $('#results').textContent = !term ? '' : n ? `${n} found` : 'No matches. Try a shorter name.';
   };
+  document.querySelector('.index').addEventListener('click', e => { if (q.value && e.target.closest('a[href*="#"]')) { q.value = ''; filter(); } });      // a hidden row cannot be jumped to
   q.addEventListener('input', filter); addEventListener('pageshow', filter);
 }
 
@@ -53,7 +54,7 @@ if (sheet) {
   const lamp = (x, y) => { sheet.style.setProperty('--cx', x + 'px'); sheet.style.setProperty('--cy', y + 'px'); };
   sheet.addEventListener('pointermove', e => { const b = sheet.getBoundingClientRect(); lamp(e.clientX - b.left, e.clientY - b.top); });
   all('.name').forEach(p => p.onclick = () => {
-    all('.name').forEach(x => x.classList.toggle('on', x === p)); lamp(p.offsetLeft, p.offsetTop);
+    all('.name').forEach(x => { x.classList.toggle('on', x === p); x.setAttribute('aria-pressed', x === p); }); lamp(p.offsetLeft, p.offsetTop);
     const b = document.createElement('b'), a = document.createElement('a');
     b.textContent = p.dataset.name; a.textContent = 'Read more'; a.href = p.dataset.href;
     out.replaceChildren(b, p.dataset.text || 'I never sang of this place.', ' ', ...(p.dataset.href ? [a] : []));

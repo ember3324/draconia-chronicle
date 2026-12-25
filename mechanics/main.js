@@ -117,4 +117,4 @@ function scroll() {
 }
 const ask = () => { due ||= requestAnimationFrame(scroll); };
 const size = new ResizeObserver(es => { for (const e of es) lay(threads.find(t => t.body == e.target)); ask(); }); threads.forEach(t => size.observe(t.body));
-addEventListener("scroll", ask, {passive: true}); scroll();
+let was = scrollY; addEventListener("scroll", () => { if (Math.abs(scrollY - was) > 12) { where.classList.toggle("down", scrollY > was); was = scrollY; } ask(); }, {passive: true}); scroll();

@@ -94,10 +94,10 @@ th{font:500 1.25rem var(--head);text-align:left;color:var(--a);border-bottom:1px
 .lv{display:grid;grid-template-columns:4.2rem minmax(0,var(--col)) auto;gap:0 1.4rem;padding:1.9rem 0 1.1rem}
 .num{font:500 4.4rem/.75 var(--head);color:var(--a);font-variant-numeric:lining-nums;text-align:center}
 .lv h3{font-size:1.75rem;margin-bottom:.5rem}.fl,.irl{font-style:italic;color:var(--soft);margin-bottom:.7em}.irl{font-size:1rem}.lv ul{margin-bottom:.6em}
-.cards{display:flex;gap:1rem;align-self:start;flex-wrap:wrap;max-width:21.2rem}.card{width:10rem;padding:1px;background:linear-gradient(160deg,#dbe5ff,#5c74b8 45%,#c9a865);clip-path:polygon(.8rem 0,100% 0,100% calc(100% - .8rem),calc(100% - .8rem) 100%,0 100%,0 .8rem);transition:transform .4s}
+.cards{display:flex;align-items:flex-start;gap:1rem;align-self:start;flex-wrap:wrap;max-width:21.2rem}.card{width:10rem;padding:1px;background:linear-gradient(160deg,#dbe5ff,#5c74b8 45%,#c9a865);clip-path:polygon(.8rem 0,100% 0,100% calc(100% - .8rem),calc(100% - .8rem) 100%,0 100%,0 .8rem);transition:transform .4s}
 .card:hover{transform:translateY(-.3rem)}.card img{width:100%;height:auto;clip-path:polygon(.8rem 0,100% 0,100% 100%,0 100%,0 .8rem)}
 .card figcaption{background:#0f1938;font:500 1.12rem/1.05 var(--head);text-align:center;padding:.6rem .5rem .7rem;clip-path:polygon(0 0,100% 0,100% calc(100% - .8rem),calc(100% - .8rem) 100%,0 100%)}
-@media (max-width:900px){.lv{grid-template-columns:2.7rem 1fr;gap:0 .9rem}.num{font-size:3.2rem}.cards{grid-column:2;margin:.4rem 0 1rem}.card{width:8.6rem}}
+@media (max-width:900px){.lv{grid-template-columns:2.7rem 1fr;gap:0 .9rem}.num{font-size:3.2rem}.cards{grid-column:2;margin:.4rem 0 1rem}.card{width:min(8.6rem,calc(50% - .5rem))}}
 
 /* nine classes */
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);margin:3rem calc(50% - 50vw + .5rem) 0;clear:both}
@@ -115,7 +115,9 @@ th{font:500 1.25rem var(--head);text-align:left;color:var(--a);border-bottom:1px
 .js [data-in]{opacity:0;transform:translateY(1.4rem);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.js .note[data-in]{transform:translateY(.8rem) rotate(-3deg)}.js [data-in].in{opacity:1;transform:none}.js .note.t.in{transform:rotate(-1deg)}.js .note.s.in{transform:rotate(.8deg)}
 .js .ex:before{transform:scaleY(0);transition:transform 1.2s .3s}.js .ex.in:before{transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dia *,.js [data-in],.js .ex:before{animation:none!important;transition:none!important}.dia .d{stroke-dashoffset:0}.dia .o,.js [data-in]{opacity:1;transform:none}.dia .beat{opacity:.4}}
-@media (max-width:700px){.where{right:.6rem;bottom:.6rem;width:2.9rem;padding:0;font-size:0}.where:after{content:"";width:.8rem;height:.8rem;border:1.5px solid var(--gold);transform:rotate(45deg)}.hero.fig .art img{object-fit:cover;object-position:62% 50%!important}.dia.wide text{font-size:47px}}
+/* a small list sign at every width, so it never lies over a note; it steps aside while you read downwards on a phone */
+.where{width:2.9rem;padding:0;font-size:0;background:#060a15}.where:after{content:"";width:1.15rem;height:.85rem;background:linear-gradient(var(--gold) 0 0) 0 0/100% 2px,linear-gradient(var(--gold) 0 0) 0 50%/70% 2px,linear-gradient(var(--gold) 0 0) 0 100%/100% 2px;background-repeat:no-repeat}
+@media (max-width:700px){.where{right:.6rem;bottom:.6rem}.where.down{opacity:0;pointer-events:none}.where:focus-visible{opacity:1}.dia.inline:not(.wide){display:none}.hero.fig .art img{object-fit:cover;object-position:62% 50%!important}.dia.wide text{font-size:47px}}
 
 .home{position:absolute;top:0;left:0;z-index:6;padding:1.1rem var(--gut);font:500 1.15rem/1 var(--head);color:var(--ice);text-decoration:none}.home:before{content:"← "}.home:hover{color:#fff}
 
@@ -136,8 +138,14 @@ th{font:500 1.25rem var(--head);text-align:left;color:var(--a);border-bottom:1px
 .cam{position:absolute;inset:0;transform-origin:50% 0}.hero:not(.fig) .cam img{object-position:50% 0}.hero .art{content-visibility:auto}.light{position:absolute;inset:0;mix-blend-mode:plus-lighter}
 .js .light{opacity:0}.js .in .light{animation:draw 1.1s cubic-bezier(.4,0,.2,1) calc(.5s + var(--n)*.34s) forwards,pulse 7.5s ease-in-out calc(4s + var(--n)*.42s) infinite}
 @keyframes draw{to{opacity:.86}}@keyframes pulse{0%,34%,100%{opacity:.86}10%{opacity:1}22%{opacity:.5}}
-@media (prefers-reduced-motion:reduce){.js .light{opacity:1}}
+@media (prefers-reduced-motion:reduce){.js .light,.js .in .light{opacity:1;animation:none}}
 
 /* every box has its picture's own shape (3:2), so the whole painting is seen */
 .hero:not(.bare,.fig){height:clamp(26rem,66.6vw,100svh)}.cls.whole{height:auto;aspect-ratio:3/2}
 @media (max-width:700px){.hero:not(.bare,.fig){height:104vw}.hero:not(.bare,.fig) .art{bottom:auto;height:76vw}.hero:not(.bare,.fig) .ttl{padding-bottom:1.2rem}.combo{min-height:0;padding-top:58vw}.combo .cam{height:auto;width:100%;bottom:auto}}
+/* 2026-12-25 review */
+.cover .dia{-webkit-mask:linear-gradient(#000 52%,transparent 74%);mask:linear-gradient(#000 52%,transparent 74%)}
+.gallery{position:relative;z-index:1;background:var(--night)}.cls .cam,.combo .cam,.side .cam{content-visibility:auto}
+.toc .sub2{font-size:.8em;opacity:.85;margin-left:1.1rem;break-inside:avoid}
+.leave{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 2.4rem;margin:0;padding:3rem var(--gut) 5rem;font:500 1.25rem/2 var(--head)}.leave a{color:var(--ice);text-underline-offset:.25em}
+@media (max-width:700px){.combo,.combo.flip{padding-inline:calc(var(--gut) - .5rem);justify-content:flex-start;padding-bottom:3.2rem;padding-top:54vw}.combo.flip>.say{text-align:left}}

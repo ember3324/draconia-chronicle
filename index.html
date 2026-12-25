@@ -19,8 +19,8 @@ a>.in{position:absolute;inset:0}a{pointer-events:none}a:after{content:"";positio
 /* the whole portrait at full height, its sides melting into a blurred copy of itself */
 .in>img{position:absolute;top:0;height:100%;filter:brightness(.88);transition:filter 1.1s}
 .in>.bg{width:69%;object-fit:cover;filter:blur(38px) brightness(.5);scale:1.15}.m .bg{left:0}.l .bg{right:0}
-.fig{width:auto;transform-origin:50% 20%;animation:deep 24s ease-in-out infinite alternate;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}@keyframes deep{to{scale:1.02}}
-.m .fig{right:42%}.l .fig{left:43%;filter:brightness(1.2)}
+.fig{width:auto;transform-origin:50% 20%;animation:deep 24s ease-in-out infinite alternate;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--in,34%),#000 var(--out,84%),transparent);mask:linear-gradient(90deg,transparent,#000 var(--in,34%),#000 var(--out,84%),transparent)}@keyframes deep{to{scale:1.02}}
+.m .fig{right:42%}.l .fig{left:43%;--in:16%;--out:66%;filter:brightness(1.2)}
 .in:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 42%,var(--n) 95%)}.m{--n:#0a1020}.l{--n:#0d0b0a}
 @media (hover:hover){main:has(.m:hover){--s:57%}main:has(.l:hover){--s:43%}a:hover .fig{filter:brightness(1.1)}.l:hover .fig{filter:brightness(1.4)}}
 a:focus-visible{outline:3px solid #fff;outline-offset:-8px}
@@ -30,14 +30,14 @@ h2{margin:0;font-weight:500;line-height:1;font-size:clamp(2.2rem,5.2vw,4.9rem);t
 p{margin:.8rem 0 0;font-style:italic}.m p{color:#a9c4ff}.l p{color:#d8b98a}
 /* on the seam: his orbits run on into the other's room and turn from ice to candle gold; they fade before his face */
 .seam{position:absolute;inset:0;pointer-events:none;z-index:3;translate:calc(var(--s) - 50%) 0}
-.seam svg{position:absolute;left:50%;top:44%;width:min(92vh,64vw);aspect-ratio:1;translate:-50% -50%;fill:none;stroke:url(#g);stroke-width:.4;opacity:.85;-webkit-mask:linear-gradient(90deg,#000 50%,transparent 74%);mask:linear-gradient(90deg,#000 50%,transparent 74%)}g{transform-origin:100px 100px;animation:r 90s linear infinite}.d{fill:#c9a865;stroke:none}@keyframes r{to{transform:rotate(1turn)}}
+.seam svg{position:absolute;left:50%;top:44%;width:min(92vh,64vw);aspect-ratio:1;translate:-50% -50%;fill:none;stroke:url(#g);stroke-width:.4;opacity:.85;-webkit-mask:linear-gradient(90deg,#000 44%,transparent 64%),linear-gradient(#000 70%,transparent 86%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 44%,transparent 64%),linear-gradient(#000 70%,transparent 86%);mask-composite:intersect}g{transform-origin:100px 100px;animation:r 90s linear infinite}.d{fill:#c9a865;stroke:none}@keyframes r{to{transform:rotate(1turn)}}
 u{position:absolute;z-index:4;pointer-events:none;top:-6%;left:var(--x);width:var(--s1);height:calc(var(--s1)*1.7);border-radius:80% 0 80% 20%;background:linear-gradient(120deg,#e6a9a0,#8f4a4c);opacity:.75;animation:fall var(--t) linear infinite;animation-delay:var(--w)}@keyframes fall{to{transform:translate(-30vw,112vh) rotate(500deg) rotateX(220deg)}}
 @media (max-width:760px),(orientation:portrait){main{transition:none}
 .m:after{right:0;bottom:50%}.l:after{left:0;top:50%}.bg{display:none}.m .fig,.l .fig{left:0;right:0;width:100%;height:60%;object-fit:cover;object-position:50% 0;-webkit-mask:none;mask:none}.l .fig{top:auto;bottom:0}
 .m .in{-webkit-mask:linear-gradient(#000 40%,transparent 57%);mask:linear-gradient(#000 40%,transparent 57%)}.l .in{-webkit-mask:linear-gradient(transparent 43%,#000 60%);mask:linear-gradient(transparent 43%,#000 60%)}
 .m .in:after{background:linear-gradient(transparent 14%,#0a1020cc 40%,transparent 56%)}
 .t{max-width:none}.m .t{left:1.4rem;bottom:58.5%}.l .t{left:1.4rem;right:1.4rem;bottom:1.6rem;text-align:left}
-.seam{translate:none}.seam svg{top:50%;width:120vw}}
+.seam{translate:none}.seam svg{top:50%;width:120vw;-webkit-mask:linear-gradient(transparent 42%,#000 50%,#000 76%,transparent 86%);mask:linear-gradient(transparent 42%,#000 50%,#000 76%,transparent 86%)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}u{display:none}}
 @view-transition{navigation:auto}
 </style></head><body><h1>Draconia</h1><main>

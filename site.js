@@ -26,12 +26,12 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('js');
   all('.verse').forEach(v => { v.innerHTML = v.innerHTML.split(/<br\s*\/?>/).map(l => `<span>${l}</span>`).join(''); });
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
-  all('.verse span, .chapters li, .faces a, .shot, main > section > h2, .beat > div:first-child, .doors a').forEach(e => {
-    e.style.setProperty('--n', Math.min([...e.parentNode.children].indexOf(e), e.matches('.chapters li') ? 1 : 6)); e.classList.add('come'); seen.observe(e);
+  all('.verse span, .chapters li, .faces a, .scene, main > section > h2, .words, .who a, .sung a, .ways a').forEach(e => {
+    e.style.setProperty('--n', Math.min([...e.parentNode.children].indexOf(e), e.matches('.chapters li') ? 2 : 6)); e.classList.add('come'); seen.observe(e);
   });
 }
 // the small painting of a chapter grows into its page
-all('.chapters a, a.last').forEach(a => a.addEventListener('click', () => { a.querySelector('img').style.viewTransitionName = 'scene'; }));
+all('.chapters a, a.last').forEach(a => a.addEventListener('click', () => { a.querySelector('img:not(.glow)').style.viewTransitionName = 'scene'; }));
 addEventListener('pageshow', () => all('.chapters img, .last img').forEach(i => { i.style.viewTransitionName = ''; }));
 
 const q = $('#q');
@@ -47,11 +47,16 @@ if (q) {
   q.addEventListener('input', filter); addEventListener('pageshow', filter);
 }
 
-const out = $('.map output');
-all('.pin').forEach(p => p.onclick = () => {
-  all('.pin').forEach(x => x.classList.toggle('on', x === p));
-  const b = document.createElement('b'), a = document.createElement('a');
-  b.textContent = p.dataset.name; a.textContent = 'Read more'; a.href = p.dataset.href;
-  out.replaceChildren(b, p.dataset.text || 'Not much is known about this place yet.', ' ', ...(p.dataset.href ? [a] : []));
-});
+const out = $('.map output'), sheet = $('.sheet');
+if (sheet) {
+  // the candle: after the pointer, or resting on the chosen name
+  const lamp = (x, y) => { sheet.style.setProperty('--cx', x + 'px'); sheet.style.setProperty('--cy', y + 'px'); };
+  sheet.addEventListener('pointermove', e => { const b = sheet.getBoundingClientRect(); lamp(e.clientX - b.left, e.clientY - b.top); });
+  all('.name').forEach(p => p.onclick = () => {
+    all('.name').forEach(x => x.classList.toggle('on', x === p)); lamp(p.offsetLeft, p.offsetTop);
+    const b = document.createElement('b'), a = document.createElement('a');
+    b.textContent = p.dataset.name; a.textContent = 'Read more'; a.href = p.dataset.href;
+    out.replaceChildren(b, p.dataset.text || 'I never sang of this place.', ' ', ...(p.dataset.href ? [a] : []));
+  });
+}
 })();

@@ -17,13 +17,13 @@ nav a{color:var(--soft);text-decoration:none}nav a:hover,nav a[aria-current]{col
 footer{padding:3rem var(--gut);color:var(--soft);font-style:italic;border-top:1px solid var(--line);text-align:center}
 .rule{display:flex;align-items:center;gap:.8rem;margin:1.1rem 0;color:var(--gold)}.rule:before,.rule:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.rule:after{transform:scaleX(-1)}.rule svg{width:1.3rem}
 /* the collage */
-.collage{display:grid;gap:7px;padding:7px;grid-template-columns:1.1fr 1fr 1.5fr 1.1fr;grid-template-rows:minmax(9rem,23vh) minmax(11rem,29vh) minmax(9rem,26vh);grid-template-areas:"q1 letter title window" "rose letter title window" "rose last last q2"}
+.collage{display:grid;gap:7px;padding:7px;grid-template-columns:1fr 1.3fr 1fr}.col{display:flex;flex-direction:column;gap:7px;min-width:0}.p.pic{aspect-ratio:3/2}.p.title,.p.q{flex:1}
 .p{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel);min-width:0}
 .p>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .p.q{display:flex;flex-direction:column;justify-content:center;padding:1.2rem clamp(1rem,2vw,2rem)}.q p{margin:0;font-family:var(--head);text-transform:uppercase;letter-spacing:.2em;font-size:clamp(.82rem,1.05vw,1.05rem);line-height:1.8}.q p+p{color:var(--soft);font-size:.78rem;margin-top:.7rem}.q:after{content:"";width:2.5rem;height:1px;background:var(--gold);margin-top:1rem}
-.p.title{grid-area:title;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:1.5rem;background:var(--bg)}.title h1{text-transform:uppercase;letter-spacing:.14em;margin-right:-.14em;font-size:clamp(1.9rem,3.3vw,3.4rem);line-height:1.15}.title h1 small{display:block;font-size:.5em;letter-spacing:.3em;color:var(--gold)}.title p{margin:0;font-style:italic;color:var(--soft)}
-.p.last{grid-area:last;display:flex;align-items:flex-end;text-decoration:none;color:var(--ink)}.last img{transition:transform 1.4s}.last:hover img{transform:scale(1.03)}.last div{position:relative;width:100%;padding:3rem 1.6rem 1.2rem;background:linear-gradient(transparent,#0d0b0ae6 60%)}.last h2{font-size:clamp(1.7rem,2.8vw,2.7rem)}
-@media (min-width:761px){.collage>.p{animation:lay 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.11s)}@keyframes lay{from{opacity:0;transform:translateY(16px)}}}
+.p.title{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:1.5rem;background:var(--bg)}.title h1{text-transform:uppercase;letter-spacing:.14em;margin-right:-.14em;font-size:clamp(1.9rem,3.3vw,3.4rem);line-height:1.15}.title h1 small{display:block;font-size:.5em;letter-spacing:.3em;color:var(--gold)}.title p{margin:0;font-style:italic;color:var(--soft)}
+.p.last{display:flex;align-items:flex-end;text-decoration:none;color:var(--ink)}.last img{transition:transform 1.4s}.last:hover img{transform:scale(1.03)}.last div{position:relative;width:100%;padding:3rem 1.6rem 1.2rem;background:linear-gradient(transparent,#0d0b0ae6 60%)}.last h2{font-size:clamp(1.7rem,2.8vw,2.7rem)}
+@media (min-width:761px){.collage .p{animation:lay 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.11s)}@keyframes lay{from{opacity:0;transform:translateY(16px)}}}
 main>section{padding:clamp(3.2rem,8vw,6rem) var(--gut) 0;max-width:86rem;margin:auto}main>section>h2,.index h1{font-size:clamp(2rem,4.6vw,3.6rem);text-transform:uppercase;letter-spacing:.1em}
 /* warm grade over every reused picture */
 .chapters img,.faces img,.head>img,.shot img,.last img{filter:sepia(.32) saturate(.82) brightness(.9)}
@@ -39,7 +39,7 @@ main>section{padding:clamp(3.2rem,8vw,6rem) var(--gut) 0;max-width:86rem;margin:
 /* reading: same build as the mechanics guide, picture first, then words beside framed pictures */
 article{max-width:76rem;margin:auto;padding:0 var(--gut) 4rem}article p,article li{text-wrap:pretty}
 article h2{font-size:clamp(1.8rem,3.2vw,2.6rem);margin:0 0 .7rem;color:var(--gold)}article ul{padding-left:1.1rem}article li::marker{content:"✦ ";color:var(--gold);font-size:.7em}article li{padding-left:.4rem;margin:.35rem 0}
-.head{position:relative;margin:7px calc(50% - 50vw + 7px) 3rem;min-height:min(84vh,52rem);display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line);border-bottom:0;padding:9rem max(var(--gut),calc(50vw - 38rem + var(--gut) - 7px)) 1rem}
+.head{position:relative;margin:7px calc(50% - 50vw + 7px) 3rem;min-height:min(66.6vw,100vh);display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line);border-bottom:0;padding:9rem max(var(--gut),calc(50vw - 38rem + var(--gut) - 7px)) 1rem}
 .head>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}.head:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#0d0b0ab3 78%,transparent)}.head>*{position:relative;z-index:1}
 .head>h1,.head>p{text-shadow:0 0 .6em var(--bg),0 0 .2em var(--bg)}.head>img{position:absolute;z-index:0}
 .head h1{font-size:clamp(2.6rem,7.4vw,6.2rem);max-width:12em}.sub h1{font-size:clamp(2.4rem,5.4vw,4.4rem)}.teaser{font-style:italic;color:#dccfb9;margin:.8rem 0 0;max-width:42rem}
@@ -67,8 +67,8 @@ article:not(.withpic)>:not(.head,.map,.prose,.film,.sub,.far){max-width:41rem}
 @media (max-width:1000px){.faces{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:899px){.portrait{max-width:20rem;margin:2.4rem auto 0}.beat{grid-template-columns:1fr}.shots{position:static;flex-direction:row;order:-1;margin-bottom:1.6rem}.shot,.shot+.shot{flex:1;width:auto}.shot img,.shot+.shot img{aspect-ratio:1;height:100%}.shot:only-child img{aspect-ratio:3/2}.thread{left:-.6rem}}
 @media (max-width:760px){body>header{flex-wrap:wrap;padding:.4rem 1.1rem}.brand{font-size:.8rem;letter-spacing:.1em;flex:1 1 0;min-width:0}#primary{flex-direction:column;gap:0;width:100%}#primary a{padding:.6rem 0;border-top:1px solid var(--line)}
-.collage{grid-template-columns:1fr 1fr;grid-template-rows:auto 13rem 15rem auto;grid-template-areas:"title title" "letter window" "last last" "q1 q1"}.p.title{padding:2.4rem 1rem}.hide-s{display:none!important}.title h1{font-size:2.1rem}
-.faces{grid-template-columns:1fr 1fr}.pager{grid-template-columns:1fr}.pager a:last-child{text-align:left}.pager span{display:none}.head{min-height:74svh}.chapters p{font-size:.95rem}.pin{width:22px;height:22px;margin:-11px}.pin:after{inset:7px}}
+.collage{grid-template-columns:1fr 1fr}.col{display:contents}.p{order:3}.p.title,.p.last,.p.q{grid-column:span 2}.p.title{order:0;padding:2.4rem 1rem}.p.last{order:1}.p.letter,.p.window{order:2}.p.q1{order:4}.p.q2{display:none}.title h1{font-size:2.1rem}
+.faces{grid-template-columns:1fr 1fr}.pager{grid-template-columns:1fr}.pager a:last-child{text-align:left}.pager span{display:none}.head{min-height:100vw;padding-top:62vw}.head>img{height:66.6vw}.chapters p{font-size:.95rem}.pin{width:22px;height:22px;margin:-11px}.pin:after{inset:7px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* Svarkin's verse */
@@ -78,11 +78,11 @@ article:not(.withpic)>:not(.head,.map,.prose,.film,.sub,.far){max-width:41rem}
 
 /* motion: like turning pages by candlelight */
 @view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.6s}::view-transition-group(scene){animation-duration:.9s;animation-timing-function:cubic-bezier(.3,.6,.1,1)}.head>img{view-transition-name:scene}
-.candle img{object-position:71% 67%!important}.candle:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 71% 64%,#ffb45c 0,#e07a2a66 14%,transparent 46%);mix-blend-mode:screen;animation:flicker 5.3s linear infinite}
+.window img{object-position:71% 67%!important}.window:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 71% 64%,#ffb45c 0,#e07a2a66 14%,transparent 46%);mix-blend-mode:screen;animation:flicker 5.3s linear infinite}
 @keyframes flicker{0%,100%{opacity:.34}9%{opacity:.26}13%{opacity:.4}31%{opacity:.3}36%{opacity:.18}40%{opacity:.37}58%{opacity:.44}64%{opacity:.28}79%{opacity:.4}86%{opacity:.23}}
-.collage>.p>img{animation:breathe 26s ease-in-out infinite alternate}.collage>.p:nth-child(even)>img{animation-direction:alternate-reverse}@keyframes breathe{from{scale:1}to{scale:1.08}}
+.collage .pic>img{animation:breathe 26s ease-in-out infinite alternate}.collage .pic:nth-child(even)>img{animation-direction:alternate-reverse}@keyframes breathe{from{scale:1}to{scale:1.035}}
 .petals{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}.petals u{position:absolute;top:-6%;left:var(--x);width:var(--s);height:calc(var(--s)*1.6);border-radius:80% 0 80% 20%;background:linear-gradient(120deg,#e6a9a0,#8f4a4c);opacity:.6;animation:fall var(--t) linear infinite;animation-delay:var(--w)}@keyframes fall{to{transform:translate(-18vw,112vh) rotate(460deg) rotateX(220deg)}}
-.index{position:relative}.index .top{position:absolute;z-index:-1;inset:0 calc(50% - 50vw) auto;width:100vw;max-width:none;height:30rem;object-fit:cover;object-position:50% 45%;opacity:.5;-webkit-mask:linear-gradient(#000 30%,transparent);mask:linear-gradient(#000 30%,transparent)}
+.index{position:relative}.index .top{position:absolute;z-index:-1;inset:0 calc(50% - 50vw) auto auto;width:min(100vw,52rem);max-width:none;opacity:.6;-webkit-mask:linear-gradient(90deg,transparent,#000 45%),linear-gradient(#000 45%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 45%),linear-gradient(#000 45%,transparent);mask-composite:intersect}
 .js .come{opacity:0;translate:0 1.3rem}.js .come.in{opacity:1;translate:none;transition:opacity 1s,translate 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n,0)*80ms)}
 .js .shot.come{translate:none;clip-path:inset(0 0 100% 0)}.js .shot.come.in{clip-path:inset(0);transition:clip-path 1.3s cubic-bezier(.3,.6,.1,1),opacity .5s;transition-delay:calc(var(--n,0)*160ms)}
 .verse span{display:block}.js .verse span.come{translate:none;filter:blur(5px)}.js .verse span.come.in{filter:none;transition:opacity 1.4s,filter 1.4s;transition-delay:calc(var(--n,0)*420ms)}

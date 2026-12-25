@@ -71,14 +71,36 @@ if (!still && matchMedia("(hover:hover)").matches) addEventListener("pointermove
 
 // One line runs down every chapter: along the margin, across above each heading, on along the other margin. Scrolling draws it.
 const threads = [...document.querySelectorAll(".body")].map(body => { const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "thread"); svg.setAttribute("aria-hidden", "true"); body.prepend(svg); return {body, svg}; });
+// Handwritten notes and side pictures that reach past a heading are walked around: the line keeps to their left until it is clear of them.
 function lay(t) {
-  const w = t.body.clientWidth, h = t.body.clientHeight, out = Math.min(26, (document.documentElement.clientWidth - w) / 2 - 7), L = -out, R = w + out, r = 16; let x = L, d = `M${L} 0`; t.marks = [];
-  for (const head of t.body.querySelectorAll(":scope > h2")) {
-    const y = head.offsetTop - 26, to = x == L ? R : L, s = to > x ? 1 : -1; if (y < 40) continue;
-    t.marks.push([x, y]); d += `V${y - r}Q${x} ${y} ${x + s * r} ${y}H${to - s * r}Q${to} ${y} ${to} ${y + r}`; x = to;
+  const w = t.body.clientWidth, h = t.body.clientHeight, end = h - 40, out = Math.min(26, (document.documentElement.clientWidth - w) / 2 - 7), L = -out, R = w + out;
+  const things = []; for (const e of t.body.querySelectorAll(".note, .side")) {
+    if (getComputedStyle(e).float != "right") continue;
+    let y = 0; for (let p = e; p && p != t.body; p = p.offsetParent) y += p.offsetTop;
+    const x = Math.max(e.offsetLeft - 22, Math.min(w, 656) + 16), last = things.at(-1), top = y - 16, bot = y + e.offsetHeight + 16;
+    if (last && top - last.bot < 60) { last.bot = Math.max(bot, last.bot); last.x = Math.min(x, last.x); } else things.push({x, top, bot});
   }
-  d += `V${h - 40}`; t.svg.innerHTML = `<path class="ghost" d="${d}"/><path class="live" d="${d}"/>` + t.marks.map(([a, b]) => `<circle cx="${a}" cy="${b - r}" r="5"/>`).join("");
-  t.live = t.svg.querySelector(".live"); t.len = t.live.getTotalLength(); t.cross = t.marks.length ? (t.len - h + 40) / t.marks.length : 0; t.live.style.strokeDasharray = t.len; t.dots = [...t.svg.querySelectorAll("circle")];
+  const heads = [...t.body.querySelectorAll(":scope > h2")].map(e => e.offsetTop - 26).filter(y => y >= 40), P = [[L, 0]]; let x = L, by = null; t.marks = [];
+  const go = (to, y) => { P.push([x, y], [to, y]); x = to; }, clear = y => { if (by && by.bot < y - 40) { go(R, by.bot); by = null; } };
+  heads.forEach((y, k) => {
+    clear(y);
+    const o = things.find(o => y > o.top - 40 && y < o.bot + 8);
+    if (x == L) { t.marks.push([x, y]); go(o ? o.x : R, y); by = o; }
+    else {
+      if (!by && o && o.top < y - 8) { go(o.x, Math.max(o.top, P.at(-1)[1] + 34)); }      // down the right margin into a note: step inside above it
+      t.marks.push([x, y]); go(L, y); by = null;
+    }
+  });
+  if (x != L) clear(end);
+  P.push([x, end]);
+  let d = `M${P[0]}`; t.turns = [];
+  for (let k = 1; k < P.length - 1; k++) {
+    const [a, b, c] = [P[k - 1], P[k], P[k + 1]], ab = Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]), bc = Math.abs(c[0] - b[0]) + Math.abs(c[1] - b[1]), r = Math.min(16, ab / 2, bc / 2), to = (q, n) => n ? [b[0] + (q[0] - b[0]) * r / n, b[1] + (q[1] - b[1]) * r / n] : b;
+    d += `L${to(a, ab)}Q${b} ${to(c, bc)}`; if (b[1] == c[1] && b[0] != c[0]) t.turns.push([b[1], Math.abs(c[0] - b[0])]);
+  }
+  d += `L${P.at(-1)}`; t.svg.innerHTML = `<path class="ghost" d="${d}"/><path class="live" d="${d}"/>` + t.marks.map(([a, b]) => `<circle cx="${a}" cy="${b - 16}" r="5"/>`).join("");
+  t.live = t.svg.querySelector(".live"); t.len = t.live.getTotalLength(); t.live.style.strokeDasharray = t.len; t.dots = [...t.svg.querySelectorAll("circle")];
+  const wide = t.turns.reduce((s, q) => s + q[1], 0); t.turns.forEach(q => { q[1] *= (t.len - end) / wide; });
 }
 const where = document.querySelector(".where"), ground = document.querySelector(".ground"), far = [...document.querySelectorAll(".far")], chaps = [...document.querySelectorAll(".chap")]; let now, due;
 function scroll() {
@@ -86,8 +108,8 @@ function scroll() {
   for (const t of threads) {
     const b = t.body.getBoundingClientRect(); if (!t.live || b.top > innerHeight || b.bottom < -200) continue;
     // the drawn end stays at the reader's eye: the height walked, plus the crossings (each drawn over 120 px of scrolling)
-    const y = Math.max(0, eye - b.top), over = t.marks.reduce((s, m) => s + Math.min(1, Math.max(0, (y - m[1]) / 120)), 0);
-    t.live.style.strokeDashoffset = still ? 0 : Math.max(0, t.len - y - over * t.cross); t.dots.forEach((c, k) => c.classList.toggle("lit", still || t.marks[k][1] < y));
+    const y = Math.max(0, eye - b.top), over = t.turns.reduce((s, q) => s + q[1] * Math.min(1, Math.max(0, (y - q[0]) / 120)), 0);
+    t.live.style.strokeDashoffset = still ? 0 : Math.max(0, t.len - y - over); t.dots.forEach((c, k) => c.classList.toggle("lit", still || t.marks[k][1] < y));
   }
   const c = chaps.filter(c => c.getBoundingClientRect().top < innerHeight * .5).pop();
   if (c != now) { now = c; where.classList.toggle("show", !!c); where.firstChild.textContent = c ? c.dataset.title : "Contents"; where.setAttribute("aria-label", "Contents" + (c ? ", now in " + c.dataset.title : "")); const art = c?.dataset.far, on = art && (far.find(e => e.dataset.k == art) ?? far.find(e => !e.classList.contains("on")));      // the chapter's own painting stays behind its words, far away

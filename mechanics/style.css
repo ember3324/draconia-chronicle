@@ -1,7 +1,7 @@
-:root{--night:#0a1020;--ink:#dbe3f3;--soft:#9fb0d2;--ice:#a9c4ff;--gold:#c9a865;--line:#a8c0ff;--a:#8fb0ff;--head:"Cormorant SC",Georgia,serif;--col:41rem;--gut:clamp(1.35rem,5vw,3rem)}
+:root{--night:#060a15;--ink:#f6f8ff;--soft:#c6d1ec;--ice:#a9c4ff;--gold:#c9a865;--line:#a8c0ff;--a:#8fb0ff;--head:"Cormorant SC",Georgia,serif;--col:41rem;--gut:clamp(1.35rem,5vw,3rem)}
 *{box-sizing:border-box}
 html{background:var(--night);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:#3d5288 var(--night)}
-body{margin:0;color:var(--ink);font:400 1.14rem/1.62 Spectral,Georgia,serif;overflow-x:clip}
+body{margin:0;color:var(--ink);font:400 1.19rem/1.64 Spectral,Georgia,serif;overflow-x:clip}
 p{margin:0 0 1em}b{font-weight:600;color:#fff}img{display:block}a{color:inherit}figure{margin:0}
 h1,h2,h3{font-family:var(--head);font-weight:500;margin:0;line-height:1;text-wrap:balance;color:#eef3ff}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
@@ -9,10 +9,10 @@ h1,h2,h3{font-family:var(--head);font-weight:500;margin:0;line-height:1;text-wra
 
 /* the room behind everything */
 .ground{position:fixed;inset:0;z-index:-2;overflow:hidden}
-.study{position:absolute;inset:0;background:center/cover;opacity:.34}
-.ground .dia{position:absolute;width:max(120vw,120vh);height:max(120vw,120vh);right:-45vmax;bottom:-45vmax;opacity:.35}
-.far{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s}.far.on{opacity:.3}
-.tint{position:absolute;inset:0;background:radial-gradient(90vmax 70vmax at 85% 10%,var(--tint,#8fb0ff),transparent 70%);opacity:.13}
+.study{position:absolute;inset:0;background:center/cover;opacity:.15}
+.ground .dia{position:absolute;width:max(120vw,120vh);height:max(120vw,120vh);right:-45vmax;bottom:-45vmax;opacity:.15}
+.far{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s}.far.on{opacity:.14}
+.tint{position:absolute;inset:0;background:radial-gradient(90vmax 70vmax at 85% 10%,var(--tint,#8fb0ff),transparent 70%);opacity:.07}
 
 /* drawings */
 .dia{overflow:visible;fill:none;stroke:var(--line);stroke-width:1.6;pointer-events:none}
@@ -33,21 +33,21 @@ h1,h2,h3{font-family:var(--head);font-weight:500;margin:0;line-height:1;text-wra
 .cover{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden}
 .cover .art{position:absolute;inset:0;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
 .cover .art img{width:100%;height:100%;object-fit:cover}
-.cover .art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1020b3,transparent 55%),linear-gradient(transparent 40%,#0a1020e6)}
+.cover .art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060a15b3,transparent 55%),linear-gradient(transparent 40%,#060a15e6)}
 .cover .dia{position:absolute;width:min(130vw,115vh);height:min(130vw,115vh);left:-22vmin;top:-18vmin}
 .cover .ttl{padding:0 var(--gut) 9vh;max-width:60rem}
 .cover h1{font-size:clamp(4rem,15vw,11rem);line-height:.82;margin-left:-.04em}
 .cover .what{font:500 clamp(1.7rem,5vw,3.4rem)/1.1 var(--head);color:var(--ice);margin:.35em 0 1.1em}
 .cover .ed{font:500 clamp(1.3rem,3vw,1.9rem)/1 var(--head);color:var(--gold);margin:0 0 .5em}.cover .by{margin:0;font-style:italic}
 .cover .cut{font:2rem/1.1 "Reenie Beanie",cursive;color:#ff6470;margin:.1em 0 0;transform:rotate(-1.5deg);transform-origin:0 50%}
-@media (min-width:900px){.cover .art{left:34%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 62%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 62%,transparent);mask-composite:intersect}.cover .art:after{background:linear-gradient(90deg,#0a1020,transparent 45%),linear-gradient(transparent 60%,#0a1020)}}
+@media (min-width:900px){.cover .art{left:34%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 62%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 62%,transparent);mask-composite:intersect}.cover .art:after{background:linear-gradient(90deg,#060a15,transparent 45%),linear-gradient(transparent 60%,#060a15)}}
 
 /* contents */
 .toc{max-width:62rem;margin:0 auto;padding:6rem var(--gut) 7rem}.toc h2{font-size:clamp(2.6rem,7vw,4.2rem)}.sub{font-style:italic;color:var(--gold);margin-top:.6rem}
 .toc ul{list-style:none;margin:2.4rem 0 0;padding:0;columns:3 15rem;column-gap:3.5rem}
 .toc li{break-inside:avoid}.toc li a{display:block;padding:.42rem 0;text-decoration:none;border-bottom:1px solid #a8c0ff2e;transition:color .2s,border-color .2s}.toc li a:hover{color:#fff;border-color:var(--gold)}
 .toc .part{font:500 1.55rem/1.1 var(--head);color:var(--ice);padding:1.5rem 0 .4rem;break-after:avoid}
-.motto{margin:4rem 0 0;font:500 1.3rem var(--head);color:var(--ice)}.motto span{display:block;font:2rem/1.3 "La Belle Aurore",cursive;color:#7fa6ff}
+.motto{margin:4rem 0 0;font:500 1.3rem var(--head);color:var(--ice)}.motto span{display:block;font:700 2.5rem/1.1 "Tangerine",cursive;color:#7fa6ff}
 
 /* a chapter: its painting melts into its words */
 .chap{position:relative}
@@ -62,8 +62,8 @@ h1,h2,h3{font-family:var(--head);font-weight:500;margin:0;line-height:1;text-wra
 .hero.fig .art{-webkit-mask:linear-gradient(#000 70%,transparent 97%);mask:linear-gradient(#000 70%,transparent 97%)}.hero.fig .art img{object-fit:contain;object-position:62% 100%!important}
 .hero.fig:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 60% 45%,color-mix(in srgb,var(--a) 30%,transparent),transparent)}
 .ttl{position:relative}.hero .ttl{width:min(100% - 2*var(--gut),64rem);padding-bottom:5vh}
-.hero h1{font-size:clamp(3.1rem,10.5vw,8rem);line-height:.86;margin-left:-.03em;text-shadow:0 0 1.2em #0a1020,0 0 .5em #0a1020cc}
-.hero .ttl p{margin:.7rem 0 0;font-style:italic;font-size:1.3rem;color:color-mix(in srgb,var(--a) 65%,#fff);text-shadow:0 0 .6em #0a1020,0 0 .3em #0a1020}
+.hero h1{font-size:clamp(3.1rem,10.5vw,8rem);line-height:.86;margin-left:-.03em;text-shadow:0 0 1.2em #060a15,0 0 .5em #060a15cc}
+.hero .ttl p{margin:.7rem 0 0;font-style:italic;font-size:1.3rem;color:color-mix(in srgb,var(--a) 65%,#fff);text-shadow:0 0 .6em #060a15,0 0 .3em #060a15}
 .body{display:flow-root;position:relative;width:min(100% - 2*var(--gut),64rem);margin:0 auto;padding:1.2rem 0 8rem}
 .body>:is(p,ul,.ex,.box){max-width:var(--col)}
 .thread{position:absolute;inset:0;width:100%;height:100%;fill:none;overflow:visible;pointer-events:none;z-index:-1}
@@ -72,11 +72,11 @@ h1,h2,h3{font-family:var(--head);font-weight:500;margin:0;line-height:1;text-wra
 .body h2{font-size:clamp(1.9rem,4.4vw,2.7rem);color:color-mix(in srgb,var(--a) 55%,#fff);margin:4.4rem 0 1.1rem}
 .body ul{margin:0 0 1.3em;padding:0;list-style:none}.body li{position:relative;padding-left:1.5rem;margin-bottom:.55em}
 .body ul li:before{content:"";position:absolute;left:.15rem;top:.62em;width:.42rem;height:.42rem;border:1px solid var(--a);transform:rotate(45deg)}
-.note{font:1.75rem/1.35 "La Belle Aurore",cursive;margin:2rem 0!important}
-.note.t{color:#8db0ff;transform:rotate(-1deg)}.note.s{font:2.05rem/1.05 "Reenie Beanie",cursive;color:#ff6b77;transform:rotate(.8deg)}
+.note{font:700 2.35rem/1.08 "Tangerine",cursive;margin:2rem 0!important}
+.note.t{color:#b9cfff;transform:rotate(-1deg)}.note.s{font:2.05rem/1.05 "Reenie Beanie",cursive;color:#ff929b;transform:rotate(.8deg)}
 @media (min-width:1080px){.note{float:right;clear:right;width:18.5rem;margin:.2rem 0 1.6rem 2rem!important}}
-.sig{margin-top:2.5rem;font-size:.98rem;color:var(--soft);clear:both}.sig b{display:block;font:2rem/1.3 "La Belle Aurore",cursive;color:#8db0ff}
-.box{border:1px solid #a8c0ff40;padding:1.3rem 1.5rem .5rem;margin:2.4rem 0;background:#0d1733a6;clear:both}.box h3{font-size:1.6rem;margin-bottom:.8rem}
+.sig{margin-top:2.5rem;font-size:.98rem;color:var(--soft);clear:both}.sig b{display:block;font:700 2.5rem/1.1 "Tangerine",cursive;color:#8db0ff}
+.box{border:1px solid #a8c0ff40;padding:1.3rem 1.5rem .5rem;margin:2.4rem 0;background:#0b132be0;clear:both}.box h3{font-size:1.6rem;margin-bottom:.8rem}
 .scroll{overflow-x:auto;margin:1.6rem 0 2rem;max-width:var(--col)}table{border-collapse:collapse;width:100%;font-variant-numeric:lining-nums tabular-nums}
 th{font:500 1.25rem var(--head);text-align:left;color:var(--a);border-bottom:1px solid var(--a)}th,td{padding:.55rem 1rem .55rem 0;vertical-align:top}td{border-bottom:1px solid #a8c0ff24}td:first-child{color:#fff;font-weight:600}
 .ex{margin:1.3rem 0;padding-left:1.5rem;position:relative}.ex:before{content:"";position:absolute;left:.3rem;top:.4em;bottom:.4em;width:1px;background:var(--gold);transform-origin:top}
@@ -109,7 +109,7 @@ th{font:500 1.25rem var(--head);text-align:left;color:var(--a);border-bottom:1px
 .combo h3{font-size:clamp(2.4rem,6.5vw,4.4rem);text-shadow:0 0 .6em var(--night),0 0 .25em var(--night)}.combo p{margin:0;text-shadow:0 0 .5em var(--night),0 0 .2em var(--night)}.eq{color:var(--gold);font-style:italic}.combo h3+p{margin-top:.8rem}
 @media (max-width:760px){.combo{align-items:flex-end;padding-bottom:1.5rem}}
 
-.where{position:fixed;right:1rem;bottom:1rem;z-index:5;padding:.6rem 1rem;min-height:2.75rem;display:grid;place-items:center;font:500 1.15rem/1 var(--head);text-decoration:none;color:#eef3ff;background:#0a1020e0;border:1px solid #a8c0ff59;opacity:0;pointer-events:none;transition:opacity .4s,border-color .3s}.where.show{opacity:1;pointer-events:auto}.where:hover{border-color:var(--gold)}
+.where{position:fixed;right:1rem;bottom:1rem;z-index:5;padding:.6rem 1rem;min-height:2.75rem;display:grid;place-items:center;font:500 1.15rem/1 var(--head);text-decoration:none;color:#eef3ff;background:#060a15e0;border:1px solid #a8c0ff59;opacity:0;pointer-events:none;transition:opacity .4s,border-color .3s}.where.show{opacity:1;pointer-events:auto}.where:hover{border-color:var(--gold)}
 .js [data-in]{opacity:0;transform:translateY(1.4rem);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.js .note[data-in]{transform:translateY(.8rem) rotate(-3deg)}.js [data-in].in{opacity:1;transform:none}.js .note.t.in{transform:rotate(-1deg)}.js .note.s.in{transform:rotate(.8deg)}
 .js .ex:before{transform:scaleY(0);transition:transform 1.2s .3s}.js .ex.in:before{transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dia *,.js [data-in],.js .ex:before{animation:none!important;transition:none!important}.dia .d{stroke-dashoffset:0}.dia .o,.js [data-in]{opacity:1;transform:none}.dia .beat{opacity:.4}}

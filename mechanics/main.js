@@ -63,7 +63,11 @@ const VIEW = {dodge: "-480 -260 940 433", speed: "-490 -165 980 350"};
 const seen = new IntersectionObserver(es => es.forEach(({target: s, isIntersecting: here}) => { s.classList.toggle("on", here); if (here) s.classList.add("in"); here && !still ? s.unpauseAnimations() : s.pauseAnimations(); }), {rootMargin: "0px 0px -8% 0px"});
 for (const s of document.querySelectorAll(".dia")) { i = 0; s.setAttribute("viewBox", VIEW[s.dataset.kind] ?? "-500 -500 1000 1000"); s.innerHTML = DRAW[s.dataset.kind](); seen.observe(s); }
 const come = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); come.unobserve(e.target); } }), {rootMargin: "0px 0px -10% 0px"});
-document.querySelectorAll("[data-in]").forEach(e => come.observe(e));
+for (const group of document.querySelectorAll(".steps,tbody,.gallery,.cards")) [...group.children].forEach((e, k) => { e.dataset.in = ""; e.style.setProperty("--n", Math.min(k, 8)); });
+document.querySelectorAll(".body > h2, .side, .box").forEach(e => { e.dataset.in = ""; });
+document.querySelectorAll("[data-in], .hero").forEach(e => come.observe(e));
+// the drawings lie nearer than the paintings: they give way a little to the pointer
+if (!still && matchMedia("(hover:hover)").matches) addEventListener("pointermove", e => { for (const d of document.querySelectorAll(":is(.hero,.cover)>.dia.on")) { d.style.setProperty("--mx", (e.clientX / innerWidth * 2 - 1).toFixed(2)); d.style.setProperty("--my", (e.clientY / innerHeight * 2 - 1).toFixed(2)); } }, {passive: true});
 
 // One line runs down every chapter: along the margin, across above each heading, on along the other margin. Scrolling draws it.
 const threads = [...document.querySelectorAll(".body")].map(body => { const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "thread"); svg.setAttribute("aria-hidden", "true"); body.prepend(svg); return {body, svg}; });

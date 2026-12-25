@@ -21,6 +21,19 @@ if (prose) {
   addEventListener('scroll', draw, {passive: true}); draw();
 }
 
+// what you scroll to comes forward: rows, portraits, headings; a verse arrives line by line
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('js');
+  all('.verse').forEach(v => { v.innerHTML = v.innerHTML.split(/<br\s*\/?>/).map(l => `<span>${l}</span>`).join(''); });
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  all('.verse span, .chapters li, .faces a, .shot, main > section > h2, .beat > div:first-child, .doors a').forEach(e => {
+    e.style.setProperty('--n', Math.min([...e.parentNode.children].indexOf(e), e.matches('.chapters li') ? 1 : 6)); e.classList.add('come'); seen.observe(e);
+  });
+}
+// the small painting of a chapter grows into its page
+all('.chapters a, a.last').forEach(a => a.addEventListener('click', () => { a.querySelector('img').style.viewTransitionName = 'scene'; }));
+addEventListener('pageshow', () => all('.chapters img, .last img').forEach(i => { i.style.viewTransitionName = ''; }));
+
 const q = $('#q');
 if (q) {
   const rows = all('li[data-name]'), groups = all('.names');

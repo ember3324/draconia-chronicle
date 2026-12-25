@@ -10,7 +10,7 @@ h1,h2,h3{font-family:var(--head);font-weight:500;line-height:1.08;margin:0;color
 .kicker{color:var(--gold);margin:0}
 #progress{position:fixed;inset:0 0 auto;height:2px;background:var(--gold);transform-origin:0;transform:scaleX(0);z-index:9}
 .far{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;z-index:-1}
-body>header{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:1rem 2.2rem;padding:.9rem var(--gut);background:#0d0b0af2;border-bottom:1px solid var(--line)}
+body>header{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:1rem 2.2rem;padding:.9rem var(--gut);background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{margin-right:auto;font-size:1rem;color:#f1e7d6;text-decoration:none}
 nav a{color:var(--soft);text-decoration:none}nav a:hover,nav a[aria-current]{color:#f3e6cf}#primary{display:flex;gap:2.2rem}#primary .other{color:#a9c4ff}
 .menu{background:none;border:1px solid var(--line);color:var(--ink);padding:.45rem .8rem;min-height:44px}
@@ -70,3 +70,8 @@ article:not(.withpic)>:not(.head,.map,.prose,.film,.sub,.far){max-width:41rem}
 .collage{grid-template-columns:1fr 1fr;grid-template-rows:auto 13rem 15rem auto;grid-template-areas:"title title" "letter window" "last last" "q1 q1"}.p.title{padding:2.4rem 1rem}.hide-s{display:none!important}.title h1{font-size:2.1rem}
 .faces{grid-template-columns:1fr 1fr}.pager{grid-template-columns:1fr}.pager a:last-child{text-align:left}.pager span{display:none}.head{min-height:74svh}.chapters p{font-size:.95rem}.pin{width:22px;height:22px;margin:-11px}.pin:after{inset:7px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Svarkin's verse */
+.verse{margin:1.5rem 0;padding:.2rem 0 .2rem 1.4rem;border-left:1px solid var(--gold);font:italic 500 clamp(1.3rem,1.7vw,1.6rem)/1.5 var(--head);color:#f1e7d6;text-wrap:balance}.sub+p{font-style:italic;color:#dccfb9;font-size:1.12em}
+.fore{text-align:center}.fore .verse{border:0;padding:0;margin:0 auto;max-width:40rem;font-size:clamp(1.45rem,2.5vw,2.1rem)}#legends h2 a{color:inherit;text-decoration:none}#legends h2 a:hover{color:var(--gold)}.faces.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:760px){.faces.four{grid-template-columns:repeat(2,1fr)}}

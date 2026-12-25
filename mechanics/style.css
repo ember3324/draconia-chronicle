@@ -1,3 +1,4 @@
+@font-face{font-family:"Theodor hand";src:url(fonts/apple.woff2) format("woff2");font-display:block}@font-face{font-family:"Sanguine hand";src:url(fonts/reenie.woff2) format("woff2");font-display:block}
 :root{--night:#060a15;--ink:#f6f8ff;--soft:#c6d1ec;--ice:#a9c4ff;--gold:#c9a865;--line:#a8c0ff;--a:#8fb0ff;--head:"Cormorant SC",Georgia,serif;--col:41rem;--gut:clamp(1.35rem,5vw,3rem)}
 *{box-sizing:border-box}
 html{background:var(--night);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:#3d5288 var(--night)}
@@ -39,7 +40,7 @@ h1,h2,h3{font-family:var(--head);font-weight:500;margin:0;line-height:1;text-wra
 .cover h1{font-size:clamp(4rem,15vw,11rem);line-height:.82;margin-left:-.04em}
 .cover .what{font:500 clamp(1.7rem,5vw,3.4rem)/1.1 var(--head);color:var(--ice);margin:.35em 0 1.1em}
 .cover .ed{font:500 clamp(1.3rem,3vw,1.9rem)/1 var(--head);color:var(--gold);margin:0 0 .5em}.cover .by{margin:0;font-style:italic}
-.cover .cut{font:2rem/1.1 "Reenie Beanie",cursive;color:#ff6470;margin:.1em 0 0;transform:rotate(-1.5deg);transform-origin:0 50%}
+.cover .cut{font:2rem/1.1 "Sanguine hand","Segoe Print",Georgia,serif;color:#ff6470;margin:.1em 0 0;transform:rotate(-1.5deg);transform-origin:0 50%}
 @media (min-width:900px){.cover .art{left:34%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 62%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 62%,transparent);mask-composite:intersect}.cover .art:after{background:linear-gradient(90deg,#060a15,transparent 45%),linear-gradient(transparent 60%,#060a15)}}
 
 /* contents */
@@ -47,7 +48,7 @@ h1,h2,h3{font-family:var(--head);font-weight:500;margin:0;line-height:1;text-wra
 .toc ul{list-style:none;margin:2.4rem 0 0;padding:0;columns:3 15rem;column-gap:3.5rem}
 .toc li{break-inside:avoid}.toc li a{display:block;padding:.42rem 0;text-decoration:none;border-bottom:1px solid #a8c0ff2e;transition:color .2s,border-color .2s}.toc li a:hover{color:#fff;border-color:var(--gold)}
 .toc .part{font:500 1.55rem/1.1 var(--head);color:var(--ice);padding:1.5rem 0 .4rem;break-after:avoid}
-.motto{margin:4rem 0 0;font:500 1.3rem var(--head);color:var(--ice)}.motto span{display:block;font:700 2.5rem/1.1 "Tangerine",cursive;color:#7fa6ff}
+.motto{margin:4rem 0 0;font:500 1.3rem var(--head);color:var(--ice)}.motto span{display:block;font:1.6rem/1.7 "Theodor hand","Segoe Script",Georgia,serif;color:#7fa6ff}
 
 /* a chapter: its painting melts into its words */
 .chap{position:relative}
@@ -72,10 +73,10 @@ h1,h2,h3{font-family:var(--head);font-weight:500;margin:0;line-height:1;text-wra
 .body h2{font-size:clamp(1.9rem,4.4vw,2.7rem);color:color-mix(in srgb,var(--a) 55%,#fff);margin:4.4rem 0 1.1rem}
 .body ul{margin:0 0 1.3em;padding:0;list-style:none}.body li{position:relative;padding-left:1.5rem;margin-bottom:.55em}
 .body ul li:before{content:"";position:absolute;left:.15rem;top:.62em;width:.42rem;height:.42rem;border:1px solid var(--a);transform:rotate(45deg)}
-.note{font:700 2.35rem/1.08 "Tangerine",cursive;margin:2rem 0!important}
-.note.t{color:#b9cfff;transform:rotate(-1deg)}.note.s{font:2.05rem/1.05 "Reenie Beanie",cursive;color:#ff929b;transform:rotate(.8deg)}
+.note{font:1.2rem/1.75 "Theodor hand","Segoe Script",Georgia,serif;margin:2rem 0!important}
+.note.t{color:#b9cfff;transform:rotate(-1deg)}.note.s{font:2.05rem/1.05 "Sanguine hand","Segoe Print",Georgia,serif;color:#ff929b;transform:rotate(.8deg)}
 @media (min-width:1080px){.note{float:right;clear:right;width:18.5rem;margin:.2rem 0 1.6rem 2rem!important}}
-.sig{margin-top:2.5rem;font-size:.98rem;color:var(--soft);clear:both}.sig b{display:block;font:700 2.5rem/1.1 "Tangerine",cursive;color:#8db0ff}
+.sig{margin-top:2.5rem;font-size:.98rem;color:var(--soft);clear:both}.sig b{display:block;font:1.6rem/1.7 "Theodor hand","Segoe Script",Georgia,serif;color:#8db0ff}
 .box{border:1px solid #a8c0ff40;padding:1.3rem 1.5rem .5rem;margin:2.4rem 0;background:#0b132be0;clear:both}.box h3{font-size:1.6rem;margin-bottom:.8rem}
 .scroll{overflow-x:auto;margin:1.6rem 0 2rem;max-width:var(--col)}table{border-collapse:collapse;width:100%;font-variant-numeric:lining-nums tabular-nums}
 th{font:500 1.25rem var(--head);text-align:left;color:var(--a);border-bottom:1px solid var(--a)}th,td{padding:.55rem 1rem .55rem 0;vertical-align:top}td{border-bottom:1px solid #a8c0ff24}td:first-child{color:#fff;font-weight:600}
